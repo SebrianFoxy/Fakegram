@@ -18,4 +18,16 @@ abstract class PaginationMessagesEntity with _$PaginationMessagesEntity {
   }) = _PaginationMessagesEntity;
 
   const PaginationMessagesEntity._();
+
+  static final empty = PaginationMessagesEntity(
+    messages: const [],
+    count: 0,
+    totalUnread: 0,
+    hasMoreOlder: false,
+    hasMoreNewer: false,
+    firstMsgTime: null,
+    lastMsgTime: null,
+    olderCursor: null,
+    newerCursor: null,
+  );
 }

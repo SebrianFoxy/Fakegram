@@ -10,11 +10,11 @@ part of 'websocket_notifier.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(WebSocketNotifier)
-const webSocketProvider = WebSocketNotifierProvider._();
+final webSocketProvider = WebSocketNotifierProvider._();
 
 final class WebSocketNotifierProvider
     extends $NotifierProvider<WebSocketNotifier, WebSocketState> {
-  const WebSocketNotifierProvider._()
+  WebSocketNotifierProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,26 +47,25 @@ abstract class _$WebSocketNotifier extends $Notifier<WebSocketState> {
   WebSocketState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<WebSocketState, WebSocketState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<WebSocketState, WebSocketState>,
         WebSocketState,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(webSocketRepository)
-const webSocketRepositoryProvider = WebSocketRepositoryProvider._();
+final webSocketRepositoryProvider = WebSocketRepositoryProvider._();
 
 final class WebSocketRepositoryProvider extends $FunctionalProvider<
     WebSocketRepository,
     WebSocketRepository,
     WebSocketRepository> with $Provider<WebSocketRepository> {
-  const WebSocketRepositoryProvider._()
+  WebSocketRepositoryProvider._()
       : super(
           from: null,
           argument: null,
@@ -104,11 +103,11 @@ String _$webSocketRepositoryHash() =>
     r'4a19c43814a92cac6bf4d24e9ec190b4fec89db2';
 
 @ProviderFor(isWebSocketConnected)
-const isWebSocketConnectedProvider = IsWebSocketConnectedProvider._();
+final isWebSocketConnectedProvider = IsWebSocketConnectedProvider._();
 
 final class IsWebSocketConnectedProvider
     extends $FunctionalProvider<bool, bool, bool> with $Provider<bool> {
-  const IsWebSocketConnectedProvider._()
+  IsWebSocketConnectedProvider._()
       : super(
           from: null,
           argument: null,
@@ -145,12 +144,12 @@ String _$isWebSocketConnectedHash() =>
     r'7a2f0c7f9d0c2d6941cf7b468fee2e4f4c8fb172';
 
 @ProviderFor(autoConnectWebSocket)
-const autoConnectWebSocketProvider = AutoConnectWebSocketProvider._();
+final autoConnectWebSocketProvider = AutoConnectWebSocketProvider._();
 
 final class AutoConnectWebSocketProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const AutoConnectWebSocketProvider._()
+  AutoConnectWebSocketProvider._()
       : super(
           from: null,
           argument: null,

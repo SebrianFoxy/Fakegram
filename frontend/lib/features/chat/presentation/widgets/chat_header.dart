@@ -37,7 +37,7 @@ class ChatHeader extends ConsumerWidget {
           const SizedBox(width: 12),
           _buildUserInfo(theme),
           const Spacer(),
-          _buildMenuButton(colorScheme),
+          _buildMenuButton(ref, colorScheme),
         ],
       ),
     );
@@ -106,20 +106,47 @@ class ChatHeader extends ConsumerWidget {
     );
   }
 
-  Widget _buildMenuButton(ColorScheme colorScheme) {
-    return IconButton(
-      icon: Icon(Icons.more_vert, color: colorScheme.onSurface.withOpacity(0.6)),
-      onPressed: () {},
+  Widget _buildMenuButton(WidgetRef ref, ColorScheme colorScheme) {
+    final canCreateP2P = _canCreateP2PChat();
+
+    final onCreateP2PChat = canCreateP2P ? () async {
+      final newChat = await ref.read(chatProvider.notifier).createP2PChat(chat);
+
+      if (newChat != null) {
+        ref.read(selectedChatProvider.notifier).state = newChat;
+      }
+    } : null;
+
+    return _CreateChatButtonMenu(
+      onCreateP2PChat: onCreateP2PChat,
     );
   }
 
   String _getUserStatus() {
-    final otherUser = chat.otherUser;
-
-    if (otherUser == null) {
-      return 'Групповой чат';
+    if (chat.chatType == 'peer') {
+      return chat.otherUser?.isOnline == true
+          ? 'в сети'
+          : 'был(а) недавно';
     }
 
-    return otherUser.isOnline ? 'в сети' : 'был(а) недавно';
+    if (chat.chatType == 'private') {
+      return chat.otherUser?.isOnline == true
+          ? 'в сети'
+          : 'был(а) недавно';
+    }
+
+    return 'Групповой чат';
+  }
+
+  bool _canCreateP2PChat() {
+    if (chat.chatType == 'peer') return false;
+
+    if (chat.chatType == 'group') return false;
+
+    if (chat.chatType == 'private') {
+      return chat.otherUser != null;
+    }
+
+    return false;
   }
 }

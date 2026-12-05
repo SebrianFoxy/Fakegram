@@ -3,8 +3,11 @@ package handlers
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fakegram-api/internal/models"
 	"fakegram-api/internal/websocket/events"
+	"fakegram-api/internal/websocket/pool"
+	"fakegram-api/internal/websocket/types"
 	"fakegram-api/internal/websocket/utils"
 	"fmt"
 	"log"
@@ -12,11 +15,16 @@ import (
 
 type MessageHandlers struct {
 	messageService MessageServiceInterface
+	pool		   *pool.Pool
 }
 
-func NewMessageHandlers(messageService MessageServiceInterface) *MessageHandlers {
+func NewMessageHandlers(
+		messageService MessageServiceInterface,
+		p *pool.Pool,
+	) *MessageHandlers {
 	return &MessageHandlers{
 		messageService: messageService,
+		pool: p,
 	}
 }
 
@@ -154,6 +162,48 @@ func (h *MessageHandlers) HandleEditMessage(clientID string, payload json.RawMes
 	return nil
 }
 
+func (h *MessageHandlers) HandleP2PSignal(clientID string, payload json.RawMessage) error {
+	var data struct {
+		RecipientID string `json:"recipient_id"`
+	}
+
+	if err := utils.SafeUnmarshal(payload, &data); err != nil {
+		return fmt.Errorf("failed to unmarshal p2p_signal: %w", err)
+	}
+
+	if data.RecipientID == "" {
+		return fmt.Errorf("recipient_id is required")
+	}
+
+	wsEvent := types.WSEvent{
+		Event: "p2p_signal",
+		Data:  json.RawMessage(payload),
+	}
+
+	eventPayload, err := json.Marshal(wsEvent)
+	if err != nil {
+		return fmt.Errorf("failed to marshal WSEvent: %w", err)
+	}
+
+	event := &types.Message{
+		Type:    "event",
+		Payload: eventPayload,
+	}
+
+	if err := h.pool.SendToUser(data.RecipientID, event); err != nil {
+		var notConnected *types.UserNotConnectedError
+		if errors.As(err, &notConnected) {
+			log.Printf("p2p_signal: %s offline, dropping", data.RecipientID)
+		} else {
+			log.Printf("p2p_signal: send error to %s: %v", data.RecipientID, err)
+		}
+		return nil 
+	}
+
+	log.Printf("📡 p2p_signal: %s → %s", clientID, data.RecipientID)
+	return nil
+}
+
 func (h *MessageHandlers) CreateNewMessageHandler() events.EventHandler {
 	return events.EventHandlerFunc(func(clientID string, eventType string, payload json.RawMessage) error {
 		return h.HandleNewMessage(clientID, payload)
@@ -181,5 +231,11 @@ func (h *MessageHandlers) CreateDeleteMessageHandler() events.EventHandler {
 func (h *MessageHandlers) CreateEditMessageHandler() events.EventHandler {
 	return events.EventHandlerFunc(func(clientID string, eventType string, payload json.RawMessage) error {
 		return h.HandleEditMessage(clientID, payload)
+	})
+}
+
+func (h *MessageHandlers) CreateP2PSignalHandler() events.EventHandler {
+	return events.EventHandlerFunc(func(clientID string, eventType string, payload json.RawMessage) error {
+		return h.HandleP2PSignal(clientID, payload)
 	})
 }

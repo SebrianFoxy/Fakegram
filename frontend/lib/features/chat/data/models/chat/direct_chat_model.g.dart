@@ -20,7 +20,12 @@ _DirectChatModel _$DirectChatModelFromJson(Map<String, dynamic> json) =>
       otherUser: json['other_user'] == null
           ? null
           : ChatUserModel.fromJson(json['other_user'] as Map<String, dynamic>),
-      updatedAt: DateTime.parse(json['updated_at'] as String),
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at'] as String),
     );
 
 Map<String, dynamic> _$DirectChatModelToJson(_DirectChatModel instance) =>
@@ -32,5 +37,6 @@ Map<String, dynamic> _$DirectChatModelToJson(_DirectChatModel instance) =>
       'last_message': instance.lastMessage,
       'unread_count': instance.unreadCount,
       'other_user': instance.otherUser,
-      'updated_at': instance.updatedAt.toIso8601String(),
+      'created_at': instance.createdAt?.toIso8601String(),
+      'updated_at': instance.updatedAt?.toIso8601String(),
     };

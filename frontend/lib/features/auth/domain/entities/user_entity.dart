@@ -14,7 +14,4 @@ abstract class UserEntity with _$UserEntity {
     required String nickname,
     @Default(false) bool approved,
   }) = _UserEntity;
-
-  String get fullName => '$name $surname';
-  String get displayName => nickname.isNotEmpty ? nickname : fullName;
 }

@@ -1,6 +1,4 @@
-import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:fakegram/core/utils/platform_utils.dart';
 import 'package:fakegram/features/auth/data/datasources/local/user_local_datasource.dart';
 import 'package:fakegram/features/auth/data/datasources/local/user_local_datasource_impl.dart';
 import 'package:fakegram/features/auth/domain/repositories/auth_repository.dart';
@@ -25,13 +23,17 @@ import '../../features/websocket/data/repository/websocket_repository_impl.dart'
 import '../../features/websocket/data/service/websocket_service.dart';
 import '../../features/websocket/data/service/websocket_service_impl.dart';
 import '../../features/websocket/domain/repository/websocket_repository.dart';
+import '../config/api_config.dart';
+import '../database/app_database.dart';
 import '../network/dio_client.dart';
 import '../network/interceptors/logging_interceptor.dart';
 
 final getIt = GetIt.instance;
-const _baseUrl = 'http://127.0.0.1:8080/api/v1'; // 'http://10.0.2.2:8080/api/v1';
+final _baseUrl = ApiConfig.baseUrl;
 
 Future<void> initDependencies() async {
+  getIt.registerLazySingleton<AppDatabase>(() => AppDatabase());
+
   getIt.registerLazySingleton<FlutterSecureStorage>(
         () => const FlutterSecureStorage(),
   );
@@ -143,6 +145,7 @@ Future<void> initDependencies() async {
       tokenService: getIt<TokenService>(),
     ),
   );
+
   getIt.registerLazySingleton<WebSocketRepository>(
         () => WebSocketRepositoryImpl(
       webSocketService: getIt<WebSocketService>(),

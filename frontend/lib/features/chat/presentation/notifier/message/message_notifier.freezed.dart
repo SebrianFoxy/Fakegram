@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_notifier.dart';
@@ -9,6 +9,7 @@ part of 'message_notifier.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -366,7 +367,7 @@ class MessageStateLoading implements MessageState {
 
 class MessageStateSuccess implements MessageState {
   const MessageStateSuccess(
-      {required final List<MessageEntity> messages,
+      {required List<MessageEntity> messages,
       required this.hasMoreOlder,
       required this.hasMoreNewer,
       required this.isLoadingMore,
@@ -413,7 +414,7 @@ class MessageStateSuccess implements MessageState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageStateSuccess &&
-            const DeepCollectionEquality().equals(other._messages, _messages) &&
+            const DeepCollectionEquality().equals(other.messages, _messages) &&
             (identical(other.hasMoreOlder, hasMoreOlder) ||
                 other.hasMoreOlder == hasMoreOlder) &&
             (identical(other.hasMoreNewer, hasMoreNewer) ||
@@ -440,21 +441,23 @@ class MessageStateSuccess implements MessageState {
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_messages),
-      hasMoreOlder,
-      hasMoreNewer,
-      isLoadingMore,
-      isLoadingNewer,
-      replyingToMessage,
-      editingMessage,
-      jumpToMessageId,
-      olderCursor,
-      newerCursor,
-      totalUnread,
-      firstUnreadIndex,
-      error);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_messages),
+        hasMoreOlder,
+        hasMoreNewer,
+        isLoadingMore,
+        isLoadingNewer,
+        replyingToMessage,
+        editingMessage,
+        jumpToMessageId,
+        olderCursor,
+        newerCursor,
+        totalUnread,
+        firstUnreadIndex,
+        error);
+  }
 
   @override
   String toString() {
@@ -622,8 +625,9 @@ class MessageStateError implements MessageState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(error));
+  int get hashCode {
+    return Object.hash(runtimeType, const DeepCollectionEquality().hash(error));
+  }
 
   @override
   String toString() {

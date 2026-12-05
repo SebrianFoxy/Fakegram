@@ -59,7 +59,7 @@ class WebSocketServiceImpl implements WebSocketService {
       }
 
       if (kDebugMode) {
-        debugPrint('Platform: ${kIsWeb ? "WEB" : "DESKTOP"}');
+        debugPrint('Platform: ${kIsWeb ? "WEB" : "DESKTOP/MOBILE"}');
         debugPrint('Final URL: $uri');
         if (headers != null) debugPrint('Headers: $headers');
       }

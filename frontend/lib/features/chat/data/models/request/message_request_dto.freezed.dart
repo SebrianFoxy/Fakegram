@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_request_dto.dart';
@@ -9,6 +9,7 @@ part of 'message_request_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -38,27 +39,34 @@ mixin _$MessageRequestDTO {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageRequestDTO;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageRequestDTO &&
-            (identical(other.chatId, chatId) || other.chatId == chatId) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.messageType, messageType) ||
-                other.messageType == messageType) &&
-            (identical(other.receiverId, receiverId) ||
-                other.receiverId == receiverId) &&
-            (identical(other.replyToMessageId, replyToMessageId) ||
-                other.replyToMessageId == replyToMessageId));
+            (identical(other.chatId, _this.chatId) ||
+                other.chatId == _this.chatId) &&
+            (identical(other.message, _this.message) ||
+                other.message == _this.message) &&
+            (identical(other.messageType, _this.messageType) ||
+                other.messageType == _this.messageType) &&
+            (identical(other.receiverId, _this.receiverId) ||
+                other.receiverId == _this.receiverId) &&
+            (identical(other.replyToMessageId, _this.replyToMessageId) ||
+                other.replyToMessageId == _this.replyToMessageId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, chatId, message, messageType, receiverId, replyToMessageId);
+  int get hashCode {
+    final _this = this as MessageRequestDTO;
+    return Object.hash(runtimeType, _this.chatId, _this.message,
+        _this.messageType, _this.receiverId, _this.replyToMessageId);
+  }
 
   @override
   String toString() {
-    return 'MessageRequestDTO(chatId: $chatId, message: $message, messageType: $messageType, receiverId: $receiverId, replyToMessageId: $replyToMessageId)';
+    final _this = this as MessageRequestDTO;
+    return 'MessageRequestDTO(chatId: ${_this.chatId}, message: ${_this.message}, messageType: ${_this.messageType}, receiverId: ${_this.receiverId}, replyToMessageId: ${_this.replyToMessageId})';
   }
 }
 
@@ -96,7 +104,7 @@ class _$MessageRequestDTOCopyWithImpl<$Res>
     Object? receiverId = freezed,
     Object? replyToMessageId = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageRequestDTO(
       chatId: null == chatId
           ? _self.chatId
           : chatId // ignore: cast_nullable_to_non_nullable
@@ -363,8 +371,10 @@ class _MessageRequestDTO implements MessageRequestDTO {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, chatId, message, messageType, receiverId, replyToMessageId);
+  int get hashCode {
+    return Object.hash(runtimeType, chatId, message, messageType, receiverId,
+        replyToMessageId);
+  }
 
   @override
   String toString() {

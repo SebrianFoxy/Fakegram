@@ -1,4 +1,7 @@
+import 'dart:async';
+import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:fakegram/features/auth/domain/services/user_service.dart';
 import 'package:fakegram/features/chat/domain/entities/direct_chat_entity.dart';
 import 'package:fakegram/features/chat/domain/entities/message_entity.dart';
 import 'package:fakegram/features/chat/domain/repositories/chat_repository.dart';
@@ -6,12 +9,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import '../../../../../core/di/service_locator.dart';
 import '../../../../../core/network/error_handling/error_handler.dart';
 import '../../../../auth/presentation/providers/user_providers.dart';
+import '../../../../dht/presentation/providers/dht_providers.dart';
+import '../../../../identity/presentation/providers/identity_providers.dart';
+import '../../../../p2p/presentation/providers/p2p_providers.dart';
+import '../../../../webrtc/data/datasources/peer_connection_pool.dart';
+import '../../../../webrtc/presentation/providers/webrtc_providers.dart';
 import '../../../../websocket/presentation/providers/websocket_providers.dart';
+import '../../../data/datasource/local/chat_dao.dart';
+import '../../../data/datasource/local/p2p_message_local_datasource.dart';
 import '../../../data/models/chat/direct_chat_model.dart';
-import 'package:flutter_riverpod/legacy.dart';
+import '../../../domain/entities/chat_user_entity.dart';
 import '../../../domain/entities/last_message_entity.dart';
 
 part 'chat_notifier.freezed.dart';
@@ -21,28 +32,46 @@ part 'chat_state.dart';
 @riverpod
 class ChatNotifier extends _$ChatNotifier {
   late ChatRepository _chatRepository;
+  late UserService _userService;
+  late ChatDao _chatDao;
 
   static const _searchChatLimit = 20;
   int _searchChatOffset = 0;
 
-  List<DirectChatEntity> _cachedChats = [];
+  StreamSubscription<P2PConnectionState>? _stateChangesSub;
+  StreamSubscription<IncomingP2P>? _rawP2PSub;
 
   @override
   ChatState build() {
+    final userId = ref.watch(currentUserIdProvider);
+
+    if (userId == null || userId.isEmpty) {
+      return const ChatState.initial();
+    }
+
     _initializeDependencies();
     _setupSocketListeners();
+    _setupP2PListeners();
+
+    ref.onDispose(() {
+      _stateChangesSub?.cancel();
+      _rawP2PSub?.cancel();
+    });
+
     loadChats();
+
     return const ChatState.initial();
   }
 
   void _initializeDependencies() {
     _chatRepository = getIt<ChatRepository>();
+    _userService = getIt<UserService>();
+    _chatDao = ref.read(chatDaoProvider);
   }
 
   void _listenToSocketEvent(
       ProviderListenable<Map<String, dynamic>?> provider,
-      void Function(Map<String, dynamic>) handler,
-      ) {
+      void Function(Map<String, dynamic>) handler,) {
     ref.listen<Map<String, dynamic>?>(provider, (previous, next) {
       if (next != null) {
         handler(next);
@@ -56,27 +85,41 @@ class ChatNotifier extends _$ChatNotifier {
     _listenToSocketEvent(unreadCountUpdateProvider, _handleMessageReadEvent);
   }
 
-  void _syncUIWithCache() {
-    final currentState = state;
+  void _setupP2PListeners() {
+    final webrtc = ref.read(webrtcRepositoryProvider);
 
-    if (currentState is ChatStateSuccessLoading) {
-      final newChats = List<DirectChatEntity>.from(_cachedChats);
+    _stateChangesSub?.cancel();
+    _stateChangesSub = webrtc.stateChanges.listen(_handleP2PStateChange);
 
-      state = ChatState.successLoading(chats: newChats);
-    }
+    _rawP2PSub?.cancel();
+    _rawP2PSub = webrtc.incoming.listen(_handleRawP2PPacket);
   }
 
   Future<void> loadChats() async {
-    state = const ChatState.loading();
-    try {
-      final chats = await _chatRepository.getChats();
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null || userId.isEmpty) return;
 
-      _cachedChats = List<DirectChatEntity>.from(chats);
-      state = ChatState.successLoading(chats: List<DirectChatEntity>.from(chats));
+    try {
+      final localChats = await _chatDao.getAllChats();
+      if (localChats.isNotEmpty) {
+        state = ChatState.successLoading(chats: localChats);
+      }
+    } catch (e) {
+      debugPrint('Failed to load local chats: $e');
+    }
+
+    try {
+      final serverChats = await _chatRepository.getChats();
+      await _chatDao.syncFromServer(serverChats);
+      await _syncUIFromDb();
     } on DioException catch (error) {
-      _handleLoadError(error);
+      if (state is! ChatStateSuccessLoading) {
+        _handleLoadError(error);
+      }
     } catch (error) {
-      _handleLoadError(error);
+      if (state is! ChatStateSuccessLoading) {
+        _handleLoadError(error);
+      }
     }
   }
 
@@ -90,8 +133,8 @@ class ChatNotifier extends _$ChatNotifier {
         membersIDs: memberIds,
       );
 
-      _updateCache(groupChat);
-      _syncUIWithCache();
+      await _chatDao.upsertServerChat(groupChat);
+      await _syncUIFromDb();
 
       return true;
     } on DioException catch (error) {
@@ -113,9 +156,9 @@ class ChatNotifier extends _$ChatNotifier {
 
     try {
       final chats = await _chatRepository.searchChats(
-          query: query.trim(),
-          offset: _searchChatOffset,
-          limit: _searchChatLimit
+        query: query.trim(),
+        offset: _searchChatOffset,
+        limit: _searchChatLimit,
       );
 
       state = ChatState.searchChatSuccess(chats: chats);
@@ -126,10 +169,344 @@ class ChatNotifier extends _$ChatNotifier {
     }
   }
 
-  void clearSearch() {
-    state = ChatState.successLoading(
-      chats: List<DirectChatEntity>.from(_cachedChats),
+  Future<DirectChatEntity?> createP2PChat(DirectChatEntity currentChat) async {
+    final identity = await ref.read(currentIdentityProvider.future);
+    if (identity == null) {
+      debugPrint('[P2P] createP2PChat: no identity');
+      return null;
+    }
+
+    final peer = currentChat.otherUser;
+    if (peer == null) return null;
+
+    debugPrint('[P2P] createP2PChat: userId=${peer.id}');
+
+    final manager = ref.read(p2pConnectionManagerProvider);
+
+    String remotePeerId;
+    try {
+      remotePeerId = await manager.ensureConnected(peer.id);
+      debugPrint('[P2P] connected via manager: remotePeerId=$remotePeerId');
+    } catch (e) {
+      debugPrint('[P2P] all strategies failed for ${peer.id}: $e');
+      return null;
+    }
+
+    final chatId = _peerChatId(identity.peerId, remotePeerId);
+
+    final existing = await _chatDao.getChatById(chatId);
+    if (existing != null) {
+      return existing;
+    }
+
+    final newChat = DirectChatEntity(
+      id: chatId,
+      title: currentChat.title,
+      otherUser: peer,
+      chatType: 'peer',
+      remotePeerId: remotePeerId,
+      updatedAt: DateTime.now(),
     );
+
+    await _chatDao.upsertP2PChat(newChat);
+    await _syncUIFromDb();
+
+    return newChat;
+  }
+
+  Future<void> _handleP2PStateChange(P2PConnectionState state) async {
+    if (!state.isOpen) return;
+    await _sendHello(state.peerId);
+  }
+
+  Future<void> _sendHello(String peerId) async {
+    try {
+      final me = await _userService.getCurrentUser();
+      if (me == null) {
+        debugPrint('⚠️ _sendHello: current user is null');
+        return;
+      }
+
+      final webrtc = ref.read(webrtcRepositoryProvider);
+      final payload = utf8.encoder.convert(jsonEncode({
+        'type': 'hello',
+        'user_id': me.id,
+        'name': me.name,
+        'surname': me.surname,
+        'nickname': me.nickname,
+        'email': me.email,
+        'approved': me.approved,
+      }));
+
+      await webrtc.send(peerId, payload);
+      debugPrint('👋 Sent hello to $peerId');
+    } catch (e) {
+      debugPrint('❌ Failed to send hello: $e');
+    }
+  }
+
+  Future<void> _updateChatFromIncomingMessage(MessageEntity message) async {
+    final currentUserId = ref.read(currentUserIdProvider);
+
+    final selectedChat = ref.read(selectedChatProvider);
+    final isOpen = selectedChat?.id == message.chatId;
+
+    final isMyMessage = message.senderId == currentUserId;
+
+    final chat = await _chatDao.getChatById(message.chatId);
+
+    if (chat == null) {
+      debugPrint('⏳ Message for received before hello, waiting...');
+      return;
+    }
+
+    final lastMessage = LastMessageEntity(
+      id: message.id,
+      chatId: message.chatId,
+      senderId: message.senderId,
+      messageText: message.messageText,
+      messageType: message.messageType,
+      isEdited: false,
+      isDeleted: false,
+      createdAt: message.createdAt,
+    );
+
+    final newUnread = (isOpen || isMyMessage)
+        ? chat.unreadCount
+        : chat.unreadCount + 1;
+
+    final updatedChat = chat.copyWith(
+      lastMessage: lastMessage,
+      unreadCount: newUnread,
+      updatedAt: message.createdAt,
+    );
+
+    await _chatDao.upsertP2PChat(updatedChat);
+    await _syncUIFromDb();
+  }
+
+  void _handleRawP2PPacket(IncomingP2P packet) {
+    try {
+      final map = jsonDecode(utf8.decode(packet.data)) as Map<String, dynamic>;
+      final type = map['type'] as String?;
+
+      switch (type) {
+        case 'hello':
+          _handleHelloPacket(packet.peerId, map);
+          break;
+        case 'message':
+          unawaited(_handleIncomingP2PMessage(packet.peerId, map));
+          break;
+        case 'edit':
+          unawaited(_handleIncomingP2PEdit(packet.peerId, map));
+          break;
+        case 'delete':
+          unawaited(_handleIncomingP2PDelete(packet.peerId, map));
+          break;
+        default:
+          break;
+      }
+    } catch (e) {
+      debugPrint('Failed to parse P2P packet: $e');
+    }
+  }
+
+  void _handleHelloPacket(String peerId, Map<String, dynamic> map) {
+    final userId = map['user_id'] as String?;
+    if (userId == null) return;
+
+    final peer = ChatUserEntity(
+      id: userId,
+      name: map['name'] as String? ?? '',
+      surname: map['surname'] as String? ?? '',
+      nickname: map['nickname'] as String? ?? '',
+      email: map['email'] as String? ?? '',
+      approved: map['approved'] as bool? ?? false,
+    );
+
+    unawaited(_applyPeerProfile(peerId, peer));
+  }
+
+  Future<void> _applyPeerProfile(String remotePeerId, ChatUserEntity peer) async {
+    final identity = await ref.read(currentIdentityProvider.future);
+    if (identity == null) return;
+
+    final chatId = _peerChatId(identity.peerId, remotePeerId);
+    final existing = await _chatDao.getChatById(chatId);
+
+    final fullName = '${peer.name} ${peer.surname}'.trim();
+    final title = fullName.isNotEmpty ? fullName : 'P2P чат';
+
+    LastMessageEntity? lastMessage;
+    try {
+      final messages = await ref
+          .read(p2pMessageLocalDataSourceProvider)
+          .getMessages(chatId);
+      if (messages.isNotEmpty) {
+        final last = messages.last;
+        lastMessage = LastMessageEntity(
+          id: last.id,
+          chatId: chatId,
+          senderId: last.senderId,
+          messageText: last.messageText,
+          messageType: last.messageType,
+          isEdited: false,
+          isDeleted: false,
+          createdAt: last.createdAt,
+        );
+      }
+    } catch (e) {
+      debugPrint('Failed to load messages for $chatId: $e');
+    }
+
+    final updated = existing != null
+        ? existing.copyWith(
+      title: title,
+      otherUser: peer,
+      remotePeerId: remotePeerId,
+      lastMessage: lastMessage ?? existing.lastMessage,
+      updatedAt: lastMessage?.createdAt ?? existing.updatedAt,
+    ) : DirectChatEntity(
+      id: chatId,
+      title: title,
+      otherUser: peer,
+      remotePeerId: remotePeerId,
+      chatType: 'peer',
+      lastMessage: lastMessage,
+      updatedAt: lastMessage?.createdAt ?? DateTime.now(),
+    );
+
+    await _chatDao.upsertP2PChat(updated);
+    await _syncUIFromDb();
+
+    debugPrint('👋 Applied hello from $remotePeerId');
+  }
+
+  Future<void> _handleIncomingP2PMessage(String peerId, Map<String, dynamic> map,) async {
+    final messageJson = map['message'] as Map<String, dynamic>?;
+    if (messageJson == null) return;
+
+    MessageEntity message;
+    try {
+      message = MessageEntity.fromJson(messageJson);
+    } catch (e) {
+      debugPrint('Failed to parse P2P message: $e');
+      return;
+    }
+
+    await ref.read(p2pMessageLocalDataSourceProvider).saveMessage(
+      message.chatId,
+      message,
+    );
+
+    await _updateChatFromIncomingMessage(message);
+
+    debugPrint('📥 P2P message saved: ${message.id}');
+  }
+
+  Future<void> _handleIncomingP2PEdit(String peerId, Map<String, dynamic> map) async {
+    final messageJson = map['message'] as Map<String, dynamic>?;
+    if (messageJson == null) return;
+
+    final datasource = ref.read(p2pMessageLocalDataSourceProvider);
+
+    MessageEntity edited;
+    try {
+      edited = MessageEntity.fromJson(messageJson);
+    } catch (e) {
+      debugPrint('Failed to parse P2P edit: $e');
+      return;
+    }
+
+    final existing = await datasource.getMessage(edited.id);
+    if (existing == null) {
+      debugPrint('P2P edit: message ${edited.id} not found');
+      return;
+    }
+
+    await datasource.saveMessage(edited.chatId, edited);
+
+    final chat = await _chatDao.getChatById(edited.chatId);
+    if (chat == null) return;
+
+    if (chat.lastMessage?.id == edited.id) {
+      await updateLastMessage(
+        chatId: edited.chatId,
+        message: LastMessageEntity(
+          id: edited.id,
+          chatId: edited.chatId,
+          senderId: edited.senderId,
+          messageText: edited.messageText,
+          messageType: edited.messageType,
+          isEdited: true,
+          isDeleted: false,
+          createdAt: edited.createdAt,
+        ),
+      );
+
+      debugPrint('✏️ P2P edit: lastMessage updated for ${edited.id}');
+    }
+  }
+
+  Future<void> _handleIncomingP2PDelete(String peerId, Map<String, dynamic> map) async {
+    final messageId = map['message_id'] as String?;
+    final chatId = map['chat_id'] as String?;
+    if (messageId == null || chatId == null) {
+      debugPrint('P2P delete: missing message_id or chat_id');
+      return;
+    }
+
+    final datasource = ref.read(p2pMessageLocalDataSourceProvider);
+
+    await datasource.deleteMessage(messageId);
+
+    final chat = await _chatDao.getChatById(chatId);
+    if (chat == null) {
+      debugPrint('P2P delete: chat $chatId not found');
+      return;
+    }
+
+    if (chat.lastMessage?.id != messageId) {
+      debugPrint('🗑️ P2P delete: message $messageId removed (not last)');
+      return;
+    }
+
+    final messages = await datasource.getMessages(chatId);
+
+    LastMessageEntity newLastMessage;
+
+    if (messages.isNotEmpty) {
+      final last = messages.last;
+      newLastMessage = LastMessageEntity(
+        id: last.id,
+        chatId: chatId,
+        senderId: last.senderId,
+        messageText: last.messageText,
+        messageType: last.messageType,
+        isEdited: last.isEdited,
+        isDeleted: last.isDeleted,
+        createdAt: last.createdAt,
+      );
+    } else {
+      newLastMessage = LastMessageEntity(
+        id: messageId,
+        chatId: chatId,
+        senderId: '',
+        messageText: '',
+        messageType: 'deleted',
+        isEdited: false,
+        isDeleted: true,
+        createdAt: chat.lastMessage?.createdAt ?? DateTime.now(),
+      );
+    }
+
+    await updateLastMessage(chatId: chatId, message: newLastMessage);
+
+    debugPrint('🗑️ P2P delete: lastMessage updated for $messageId');
+  }
+
+  void clearSearch() {
+    _syncUIFromDb();
   }
 
   void _handleLoadError(dynamic error) {
@@ -140,127 +517,97 @@ class ChatNotifier extends _$ChatNotifier {
     state = ChatState.error(error: exception.toString());
   }
 
-  void _handleChatUpdate(Map<String, dynamic> chatData) {
+  Future<void> _handleChatUpdate(Map<String, dynamic> chatData) async {
     debugPrint('🎯 WebSocket: Получено обновление чата: $chatData');
 
     try {
-      if (chatData['chat'] != null) {
-        final chatJson = chatData['chat'] as Map<String, dynamic>;
-        final updatedChat = DirectChatModel.fromJson(chatJson).toEntity();
+      if (chatData['chat'] == null) return;
 
-        _updateCache(updatedChat);
-        _syncUIWithCache();
-      }
+      final updatedChat = DirectChatModel.fromJson(
+        chatData['chat'] as Map<String, dynamic>,
+      ).toEntity();
+
+      await _chatDao.upsertServerChat(updatedChat);
+      await _syncUIFromDb();
     } catch (e) {
       debugPrint('🔴 Ошибка обработки chatUpdate: $e');
     }
   }
 
-  void _updateCache(DirectChatEntity updatedChat) {
-    final index = _findChatIndex(updatedChat.id);
-
-    if (index != -1) {
-      _cachedChats[index] = updatedChat;
-      debugPrint('🎯 Обновлен существующий чат в кеше: ${updatedChat.id}');
-    } else {
-      _cachedChats.insert(0, updatedChat);
-      debugPrint('🎯 Добавлен новый чат в кеш: ${updatedChat.id}');
-    }
-
-    _cachedChats.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-  }
-
-  void _handleMessageReadEvent(Map<String, dynamic> data) {
+  Future<void> _handleMessageReadEvent(Map<String, dynamic> data) async {
     try {
       final chatId = data['chat_id'] as String;
       final userId = data['user_id'] as String;
       final unreadCount = data['unread_count'] as int? ?? 0;
 
-      debugPrint('📖 MessageReadWebSocket: чат $chatId, пользователь $userId, непрочитанно $unreadCount');
-
       final currentUserId = ref.read(currentUserIdProvider);
+      if (userId != currentUserId) return;
 
-      final index = _findChatIndex(chatId);
-      if (index == -1) return;
-
-      if (userId == currentUserId) {
-        _cachedChats[index] = _cachedChats[index].copyWith(unreadCount: unreadCount);
-        debugPrint('📊 Обновлен счетчик непрочитанных для чата $chatId: $unreadCount');
-        _syncUIWithCache();
-      }
-    } catch (e, stackTrace) {
+      await _chatDao.updateUnreadCount(chatId, unreadCount);
+      await _syncUIFromDb();
+    } catch (e) {
       debugPrint('❌ Error handling message read event: $e');
-      debugPrint(stackTrace.toString());
     }
   }
 
-  void _handleChatDeleted(Map<String, dynamic> data) {
+  Future<void> _handleChatDeleted(Map<String, dynamic> data) async {
     try {
       final chatId = data['chat_id'] as String;
-      final userId = data['user_id'] as String;
 
-      debugPrint('📖 ChatDeletedWebSocketEvent: чат $chatId, пользователь $userId');
+      final chat = await _chatDao.getChatById(chatId);
+      if (chat == null || chat.chatType == 'peer') return;
 
-      final index = _findChatIndex(chatId);
-      if (index == -1) {
-        debugPrint('📖 Чат $chatId не найден в кеше');
-        return;
-      }
-
-      final selectedChat = ref.read(selectedChatProvider);
-      if (selectedChat?.id == chatId) {
-        debugPrint('📖 Сбрасываем выбранный чат $chatId');
+      final selected = ref.read(selectedChatProvider);
+      if (selected?.id == chatId) {
         ref.read(selectedChatProvider.notifier).state = null;
       }
 
-      final removedChat = _cachedChats.removeAt(index);
-      debugPrint('📖 Чат удален: ${removedChat.title}');
-
-      _syncUIWithCache();
-    } catch (e, stackTrace) {
+      await _chatDao.deleteChat(chatId);
+      await _syncUIFromDb();
+    } catch (e) {
       debugPrint('❌ Error handling chat deleted event: $e');
-      debugPrint(stackTrace.toString());
     }
   }
 
-  void updateLastMessage({
+  Future<void> updateLastMessage({
     required String chatId,
     required LastMessageEntity message,
-  }) {
-    final selectedChat = ref.read(selectedChatProvider);
-    final index = _findChatIndex(chatId);
+  }) async {
+    final existing = await _chatDao.getChatById(chatId);
 
-    if (index == -1) {
-      if (selectedChat != null && selectedChat.id == chatId) {
-        final newChat = selectedChat.copyWith(
-          lastMessage: message,
-          updatedAt: message.createdAt
-        );
+    if (existing == null) {
+      final selected = ref.read(selectedChatProvider);
 
-        _cachedChats.insert(0, newChat);
-        _cachedChats.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-        _syncUIWithCache();
-
-        debugPrint('📝 Создан новый чат из selectedChat: $chatId');
-      } else {
-        debugPrint('📝 SelectedChat не совпадает, перезагружаем чаты');
-        loadChats();
+      if (selected == null || selected.id != chatId) {
+        debugPrint('⚠️ updateLastMessage: chat $chatId not found');
+        return;
       }
-      return;
+
+      final chatWithLastMessage = selected.copyWith(
+        lastMessage: message,
+        updatedAt: message.createdAt,
+      );
+
+      if (chatWithLastMessage.chatType == 'peer') {
+        await _chatDao.upsertP2PChat(chatWithLastMessage);
+      } else {
+        await _chatDao.upsertServerChat(chatWithLastMessage);
+      }
+    } else {
+      await _chatDao.updateLastMessage(chatId, message);
     }
 
-    _cachedChats[index] = _cachedChats[index].copyWith(
-      lastMessage: message,
-      updatedAt: message.createdAt,
-    );
-    _cachedChats.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-
-    _syncUIWithCache();
-    debugPrint('📝 Обновлено последнее сообщение в чате $chatId: ${message.messageText}');
+    await _syncUIFromDb();
   }
 
-  int _findChatIndex(String chatId) {
-    return _cachedChats.indexWhere((c) => c.id == chatId);
+  Future<void> _syncUIFromDb() async {
+    final chats = await _chatDao.getAllChats();
+    state = ChatState.successLoading(chats: chats);
+  }
+
+  String _peerChatId(String a, String b) {
+    final ids = [a, b]..sort();
+    return 'peer_${ids[0]}_${ids[1]}';
   }
 }
 
@@ -297,3 +644,17 @@ final chatMessagesProvider = StateProvider.family<List<MessageEntity>, String>((
     ),
   ];
 });
+
+@riverpod
+DirectChatEntity? chatById(Ref ref, String chatId) {
+  final state = ref.watch(chatProvider);
+  if (state is ChatStateSuccessLoading) {
+    final fromState = state.chats.where((c) => c.id == chatId).firstOrNull;
+    if (fromState != null) return fromState;
+  }
+
+  final selected = ref.watch(selectedChatProvider);
+  if (selected?.id == chatId) return selected;
+
+  return null;
+}
