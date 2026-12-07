@@ -14,7 +14,9 @@ abstract class DirectChatEntity with _$DirectChatEntity {
     LastMessageEntity? lastMessage,
     @Default(0) int unreadCount,
     ChatUserEntity? otherUser,
-    required DateTime updatedAt,
+    String? remotePeerId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) = _DirectChatEntity;
 
   const DirectChatEntity._();

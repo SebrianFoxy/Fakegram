@@ -1,15 +1,20 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:fakegram/features/auth/data/datasources/local/user_local_datasource.dart';
 import 'package:fakegram/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../../core/database/app_database.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/network/error_handling/error_handler.dart';
 import '../../../../core/network/error_handling/exceptions.dart';
-import '../../../chat/presentation/notifier/chat/chat_notifier.dart';
-import '../../../chat/presentation/notifier/message/message_notifier.dart';
+import '../../../dht/presentation/providers/dht_providers.dart';
+import '../../../identity/presentation/providers/identity_providers.dart';
+import '../../../webrtc/presentation/providers/webrtc_providers.dart';
 import '../../../websocket/presentation/notifier/websocket_notifier.dart';
+import '../../domain/services/user_service.dart';
 import '../providers/user_providers.dart';
 
 part 'auth_notifier.freezed.dart';
@@ -28,7 +33,15 @@ class AuthNotifier extends _$AuthNotifier {
     try{
       await getIt<AuthRepository>().refreshTokenUpdate();
 
+      final userId = await getIt<UserService>().getUserId();
+      if (userId != null) {
+        await _ensureIdentityExists(userId);
+        unawaited(_publishDhtProfile(userId));
+      }
+
       state = AuthState.authenticated();
+
+      _activateP2P();
 
       await Future.delayed(const Duration(milliseconds: 100));
 
@@ -59,7 +72,12 @@ class AuthNotifier extends _$AuthNotifier {
 
       ref.read(currentUserIdProvider.notifier).setUserId(result.user.id);
 
+      await _ensureIdentityExists(result.user.id);
+      unawaited(_publishDhtProfile(result.user.id));
+
       state = AuthState.authenticated();
+
+      _activateP2P();
 
       await Future.delayed(const Duration(milliseconds: 50));
       ref.read(webSocketProvider.notifier).connect();
@@ -103,8 +121,15 @@ class AuthNotifier extends _$AuthNotifier {
     try {
       await ref.read(webSocketProvider.notifier).disconnect();
 
+      await _deactivateP2P();
+      await _clearLocalDatabase();
+
       await getIt<UserLocalDatasource>().deleteUserInfo();
       await getIt<AuthRepository>().logout();
+
+      ref.invalidate(currentIdentityProvider);
+      ref.invalidate(identityRepositoryProvider);
+      ref.invalidate(dhtPublishProfileProvider);
 
       ref.read(currentUserIdProvider.notifier).clear();
 
@@ -114,4 +139,61 @@ class AuthNotifier extends _$AuthNotifier {
       state = const AuthState.initial();
     }
   }
+
+  Future<void> _clearLocalDatabase() async {
+    try {
+      final db = getIt<AppDatabase>();
+      await db.transaction(() async {
+        await db.delete(db.messages).go();
+        await db.delete(db.chats).go();
+      });
+    } catch (e) {
+      debugPrint('❌ Failed to clear local DB: $e');
+    }
+  }
+
+  void _activateP2P() {
+    debugPrint('🚀 Activating P2P');
+    ref.read(p2pBootstrapProvider);
+  }
+
+  Future<void> _deactivateP2P() async {
+    debugPrint('🛑 Deactivating P2P');
+
+    ref.invalidate(p2pBootstrapProvider);
+    ref.invalidate(peerConnectionPoolProvider);
+    ref.invalidate(dhtRepositoryProvider);
+  }
+
+  Future<void> _publishDhtProfile(String userId) async {
+    try {
+      final identity = await ref.read(currentIdentityProvider.future);
+      if (identity == null) {
+        debugPrint('[Auth] DHT publish skipped: no identity');
+        return;
+      }
+      await ref.read(dhtPublishProfileProvider.future);
+      debugPrint('✅ [Auth] DHT profile published for $userId');
+    } catch (e) {
+      debugPrint('⚠️ [Auth] DHT publish failed: $e');
+    }
+  }
+
+  Future<void> _ensureIdentityExists(String serverUserId) async {
+    final repo = ref.read(identityRepositoryProvider);
+    final existing = await repo.loadIdentityForUser(serverUserId);
+    if (existing != null) {
+      debugPrint('[Identity] already exists: peerId=${existing.peerId}');
+      return;
+    }
+
+    final result = await repo.createNewIdentity(userIdOverride: serverUserId);
+    debugPrint('[Identity] created for $serverUserId');
+    debugPrint('[Identity] result: $result');
+    debugPrint('[Identity] peerId: ${result.identity.peerId}');
+    debugPrint('[Identity] MNEMONIC: ${result.mnemonic}');
+
+    ref.invalidate(currentIdentityProvider);
+  }
 }
+

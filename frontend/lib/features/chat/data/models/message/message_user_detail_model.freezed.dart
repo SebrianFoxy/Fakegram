@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_user_detail_model.dart';
@@ -9,6 +9,7 @@ part of 'message_user_detail_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -36,25 +37,31 @@ mixin _$MessageUserDetailModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageUserDetailModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageUserDetailModel &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.surname, surname) || other.surname == surname) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.avatarUrl, avatarUrl) ||
-                other.avatarUrl == avatarUrl));
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.surname, _this.surname) ||
+                other.surname == _this.surname) &&
+            (identical(other.nickname, _this.nickname) ||
+                other.nickname == _this.nickname) &&
+            (identical(other.avatarUrl, _this.avatarUrl) ||
+                other.avatarUrl == _this.avatarUrl));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, surname, nickname, avatarUrl);
+  int get hashCode {
+    final _this = this as MessageUserDetailModel;
+    return Object.hash(runtimeType, _this.name, _this.surname, _this.nickname,
+        _this.avatarUrl);
+  }
 
   @override
   String toString() {
-    return 'MessageUserDetailModel(name: $name, surname: $surname, nickname: $nickname, avatarUrl: $avatarUrl)';
+    final _this = this as MessageUserDetailModel;
+    return 'MessageUserDetailModel(name: ${_this.name}, surname: ${_this.surname}, nickname: ${_this.nickname}, avatarUrl: ${_this.avatarUrl})';
   }
 }
 
@@ -89,7 +96,7 @@ class _$MessageUserDetailModelCopyWithImpl<$Res>
     Object? nickname = null,
     Object? avatarUrl = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageUserDetailModel(
       name: null == name
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -340,8 +347,9 @@ class _MessageUserDetailModel implements MessageUserDetailModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, surname, nickname, avatarUrl);
+  int get hashCode {
+    return Object.hash(runtimeType, name, surname, nickname, avatarUrl);
+  }
 
   @override
   String toString() {

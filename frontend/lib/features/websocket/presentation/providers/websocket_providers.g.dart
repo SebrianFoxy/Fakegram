@@ -10,11 +10,11 @@ part of 'websocket_providers.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(ChatUpdate)
-const chatUpdateProvider = ChatUpdateProvider._();
+final chatUpdateProvider = ChatUpdateProvider._();
 
 final class ChatUpdateProvider
     extends $NotifierProvider<ChatUpdate, Map<String, dynamic>?> {
-  const ChatUpdateProvider._()
+  ChatUpdateProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,24 +47,23 @@ abstract class _$ChatUpdate extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(NewChat)
-const newChatProvider = NewChatProvider._();
+final newChatProvider = NewChatProvider._();
 
 final class NewChatProvider
     extends $NotifierProvider<NewChat, Map<String, dynamic>?> {
-  const NewChatProvider._()
+  NewChatProvider._()
       : super(
           from: null,
           argument: null,
@@ -97,24 +96,23 @@ abstract class _$NewChat extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(ChatDeleted)
-const chatDeletedProvider = ChatDeletedProvider._();
+final chatDeletedProvider = ChatDeletedProvider._();
 
 final class ChatDeletedProvider
     extends $NotifierProvider<ChatDeleted, Map<String, dynamic>?> {
-  const ChatDeletedProvider._()
+  ChatDeletedProvider._()
       : super(
           from: null,
           argument: null,
@@ -147,24 +145,23 @@ abstract class _$ChatDeleted extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(NewMessage)
-const newMessageProvider = NewMessageProvider._();
+final newMessageProvider = NewMessageProvider._();
 
 final class NewMessageProvider
     extends $NotifierProvider<NewMessage, Map<String, dynamic>?> {
-  const NewMessageProvider._()
+  NewMessageProvider._()
       : super(
           from: null,
           argument: null,
@@ -197,24 +194,23 @@ abstract class _$NewMessage extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(NewMessageFromSocket)
-const newMessageFromSocketProvider = NewMessageFromSocketProvider._();
+final newMessageFromSocketProvider = NewMessageFromSocketProvider._();
 
 final class NewMessageFromSocketProvider
     extends $NotifierProvider<NewMessageFromSocket, Map<String, dynamic>?> {
-  const NewMessageFromSocketProvider._()
+  NewMessageFromSocketProvider._()
       : super(
           from: null,
           argument: null,
@@ -248,24 +244,23 @@ abstract class _$NewMessageFromSocket extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageSentConfirmation)
-const messageSentConfirmationProvider = MessageSentConfirmationProvider._();
+final messageSentConfirmationProvider = MessageSentConfirmationProvider._();
 
 final class MessageSentConfirmationProvider
     extends $NotifierProvider<MessageSentConfirmation, Map<String, dynamic>?> {
-  const MessageSentConfirmationProvider._()
+  MessageSentConfirmationProvider._()
       : super(
           from: null,
           argument: null,
@@ -300,24 +295,23 @@ abstract class _$MessageSentConfirmation
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageStatusUpdate)
-const messageStatusUpdateProvider = MessageStatusUpdateProvider._();
+final messageStatusUpdateProvider = MessageStatusUpdateProvider._();
 
 final class MessageStatusUpdateProvider
     extends $NotifierProvider<MessageStatusUpdate, Map<String, dynamic>?> {
-  const MessageStatusUpdateProvider._()
+  MessageStatusUpdateProvider._()
       : super(
           from: null,
           argument: null,
@@ -351,24 +345,23 @@ abstract class _$MessageStatusUpdate extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageDeleted)
-const messageDeletedProvider = MessageDeletedProvider._();
+final messageDeletedProvider = MessageDeletedProvider._();
 
 final class MessageDeletedProvider
     extends $NotifierProvider<MessageDeleted, Map<String, dynamic>?> {
-  const MessageDeletedProvider._()
+  MessageDeletedProvider._()
       : super(
           from: null,
           argument: null,
@@ -401,24 +394,23 @@ abstract class _$MessageDeleted extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageEdited)
-const messageEditedProvider = MessageEditedProvider._();
+final messageEditedProvider = MessageEditedProvider._();
 
 final class MessageEditedProvider
     extends $NotifierProvider<MessageEdited, Map<String, dynamic>?> {
-  const MessageEditedProvider._()
+  MessageEditedProvider._()
       : super(
           from: null,
           argument: null,
@@ -451,24 +443,23 @@ abstract class _$MessageEdited extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageRead)
-const messageReadProvider = MessageReadProvider._();
+final messageReadProvider = MessageReadProvider._();
 
 final class MessageReadProvider
     extends $NotifierProvider<MessageRead, Map<String, dynamic>?> {
-  const MessageReadProvider._()
+  MessageReadProvider._()
       : super(
           from: null,
           argument: null,
@@ -501,24 +492,23 @@ abstract class _$MessageRead extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageReadAll)
-const messageReadAllProvider = MessageReadAllProvider._();
+final messageReadAllProvider = MessageReadAllProvider._();
 
 final class MessageReadAllProvider
     extends $NotifierProvider<MessageReadAll, Map<String, dynamic>?> {
-  const MessageReadAllProvider._()
+  MessageReadAllProvider._()
       : super(
           from: null,
           argument: null,
@@ -551,24 +541,23 @@ abstract class _$MessageReadAll extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MessageReadStatus)
-const messageReadStatusProvider = MessageReadStatusFamily._();
+final messageReadStatusProvider = MessageReadStatusFamily._();
 
 final class MessageReadStatusProvider
     extends $NotifierProvider<MessageReadStatus, Map<String, DateTime>?> {
-  const MessageReadStatusProvider._(
+  MessageReadStatusProvider._(
       {required MessageReadStatusFamily super.from,
       required String super.argument})
       : super(
@@ -618,7 +607,7 @@ final class MessageReadStatusFamily extends $Family
     with
         $ClassFamilyOverride<MessageReadStatus, Map<String, DateTime>?,
             Map<String, DateTime>?, Map<String, DateTime>?, String> {
-  const MessageReadStatusFamily._()
+  MessageReadStatusFamily._()
       : super(
           retry: null,
           name: r'messageReadStatusProvider',
@@ -645,10 +634,7 @@ abstract class _$MessageReadStatus extends $Notifier<Map<String, DateTime>?> {
   );
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(
-      _$args,
-    );
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<Map<String, DateTime>?, Map<String, DateTime>?>;
     final element = ref.element as $ClassProviderElement<
@@ -656,16 +642,20 @@ abstract class _$MessageReadStatus extends $Notifier<Map<String, DateTime>?> {
         Map<String, DateTime>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(
+        ref,
+        () => build(
+              _$args,
+            ));
   }
 }
 
 @ProviderFor(TypingStatus)
-const typingStatusProvider = TypingStatusProvider._();
+final typingStatusProvider = TypingStatusProvider._();
 
 final class TypingStatusProvider
     extends $NotifierProvider<TypingStatus, Map<String, dynamic>?> {
-  const TypingStatusProvider._()
+  TypingStatusProvider._()
       : super(
           from: null,
           argument: null,
@@ -698,24 +688,23 @@ abstract class _$TypingStatus extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(UserOnlineStatus)
-const userOnlineStatusProvider = UserOnlineStatusProvider._();
+final userOnlineStatusProvider = UserOnlineStatusProvider._();
 
 final class UserOnlineStatusProvider
     extends $NotifierProvider<UserOnlineStatus, Map<String, dynamic>?> {
-  const UserOnlineStatusProvider._()
+  UserOnlineStatusProvider._()
       : super(
           from: null,
           argument: null,
@@ -748,24 +737,23 @@ abstract class _$UserOnlineStatus extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(UnreadCountUpdate)
-const unreadCountUpdateProvider = UnreadCountUpdateProvider._();
+final unreadCountUpdateProvider = UnreadCountUpdateProvider._();
 
 final class UnreadCountUpdateProvider
     extends $NotifierProvider<UnreadCountUpdate, Map<String, dynamic>?> {
-  const UnreadCountUpdateProvider._()
+  UnreadCountUpdateProvider._()
       : super(
           from: null,
           argument: null,
@@ -798,14 +786,13 @@ abstract class _$UnreadCountUpdate extends $Notifier<Map<String, dynamic>?> {
   Map<String, dynamic>? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, dynamic>?, Map<String, dynamic>?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<Map<String, dynamic>?, Map<String, dynamic>?>,
         Map<String, dynamic>?,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

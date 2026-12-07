@@ -25,13 +25,13 @@ func (r *ChatRepository) GetUserChats(ctx context.Context, userID string) ([]*mo
 			FROM chat_members cm
 			WHERE cm.user_id = $1::uuid
 			AND (
-				(
-				cm.chat_id LIKE 'private_%'
-				AND EXISTS (
-					SELECT 1 FROM messages m
-					WHERE m.chat_id = cm.chat_id
-						AND NOT m.is_deleted
-				)
+					(
+					cm.chat_id LIKE 'private_%'
+					AND EXISTS (
+						SELECT 1 FROM messages m
+						WHERE m.chat_id = cm.chat_id
+							AND NOT m.is_deleted
+					)
 				)
 				OR
 				(

@@ -531,7 +531,7 @@ class _MessagesListState extends ConsumerState<MessagesList> {
   }
 
   void _replyToMessage(MessageEntity message) {
-    debugPrint('Reply to: ${message.id}');
+    debugPrint('Reply to: ${message}');
     ref.read(messageProvider.notifier).setReplyingMessage(message);
 
     final focusNode = ref.read(messageInputFocusProvider);
@@ -680,6 +680,10 @@ class _MessagesListState extends ConsumerState<MessagesList> {
   }
 
   Future<bool> _checkIfScrollIsNeeded() async {
+    if (widget.chatId.startsWith('peer_')) {
+      return false;
+    }
+
     final messageState = ref.read(messageProvider);
     if (messageState is! MessageStateSuccess) return false;
 

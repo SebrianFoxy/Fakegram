@@ -10,11 +10,11 @@ part of 'user_providers.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(CurrentUserId)
-const currentUserIdProvider = CurrentUserIdProvider._();
+final currentUserIdProvider = CurrentUserIdProvider._();
 
 final class CurrentUserIdProvider
     extends $NotifierProvider<CurrentUserId, String?> {
-  const CurrentUserIdProvider._()
+  CurrentUserIdProvider._()
       : super(
           from: null,
           argument: null,
@@ -47,11 +47,10 @@ abstract class _$CurrentUserId extends $Notifier<String?> {
   String? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String?, String?>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<String?, String?>, String?, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

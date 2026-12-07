@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'token_entity.dart';
@@ -9,6 +9,7 @@ part of 'token_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,21 +27,26 @@ mixin _$TokenEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as TokenEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is TokenEntity &&
-            (identical(other.accessToken, accessToken) ||
-                other.accessToken == accessToken) &&
-            (identical(other.refreshToken, refreshToken) ||
-                other.refreshToken == refreshToken));
+            (identical(other.accessToken, _this.accessToken) ||
+                other.accessToken == _this.accessToken) &&
+            (identical(other.refreshToken, _this.refreshToken) ||
+                other.refreshToken == _this.refreshToken));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, accessToken, refreshToken);
+  int get hashCode {
+    final _this = this as TokenEntity;
+    return Object.hash(runtimeType, _this.accessToken, _this.refreshToken);
+  }
 
   @override
   String toString() {
-    return 'TokenEntity(accessToken: $accessToken, refreshToken: $refreshToken)';
+    final _this = this as TokenEntity;
+    return 'TokenEntity(accessToken: ${_this.accessToken}, refreshToken: ${_this.refreshToken})';
   }
 }
 
@@ -68,7 +74,7 @@ class _$TokenEntityCopyWithImpl<$Res> implements $TokenEntityCopyWith<$Res> {
     Object? accessToken = null,
     Object? refreshToken = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(TokenEntity(
       accessToken: null == accessToken
           ? _self.accessToken
           : accessToken // ignore: cast_nullable_to_non_nullable
@@ -269,7 +275,9 @@ class _TokenEntity extends TokenEntity {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, accessToken, refreshToken);
+  int get hashCode {
+    return Object.hash(runtimeType, accessToken, refreshToken);
+  }
 
   @override
   String toString() {

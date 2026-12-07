@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'message_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -44,40 +45,48 @@ mixin _$MessageResponseDTO {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageResponseDTO;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageResponseDTO &&
-            const DeepCollectionEquality().equals(other.messages, messages) &&
-            (identical(other.count, count) || other.count == count) &&
-            (identical(other.totalUnread, totalUnread) ||
-                other.totalUnread == totalUnread) &&
-            (identical(other.hasMoreOlder, hasMoreOlder) ||
-                other.hasMoreOlder == hasMoreOlder) &&
-            (identical(other.hasMoreNewer, hasMoreNewer) ||
-                other.hasMoreNewer == hasMoreNewer) &&
-            (identical(other.firstMsgTime, firstMsgTime) ||
-                other.firstMsgTime == firstMsgTime) &&
-            (identical(other.lastMsgTime, lastMsgTime) ||
-                other.lastMsgTime == lastMsgTime) &&
-            (identical(other.cursors, cursors) || other.cursors == cursors));
+            const DeepCollectionEquality()
+                .equals(other.messages, _this.messages) &&
+            (identical(other.count, _this.count) ||
+                other.count == _this.count) &&
+            (identical(other.totalUnread, _this.totalUnread) ||
+                other.totalUnread == _this.totalUnread) &&
+            (identical(other.hasMoreOlder, _this.hasMoreOlder) ||
+                other.hasMoreOlder == _this.hasMoreOlder) &&
+            (identical(other.hasMoreNewer, _this.hasMoreNewer) ||
+                other.hasMoreNewer == _this.hasMoreNewer) &&
+            (identical(other.firstMsgTime, _this.firstMsgTime) ||
+                other.firstMsgTime == _this.firstMsgTime) &&
+            (identical(other.lastMsgTime, _this.lastMsgTime) ||
+                other.lastMsgTime == _this.lastMsgTime) &&
+            (identical(other.cursors, _this.cursors) ||
+                other.cursors == _this.cursors));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(messages),
-      count,
-      totalUnread,
-      hasMoreOlder,
-      hasMoreNewer,
-      firstMsgTime,
-      lastMsgTime,
-      cursors);
+  int get hashCode {
+    final _this = this as MessageResponseDTO;
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_this.messages),
+        _this.count,
+        _this.totalUnread,
+        _this.hasMoreOlder,
+        _this.hasMoreNewer,
+        _this.firstMsgTime,
+        _this.lastMsgTime,
+        _this.cursors);
+  }
 
   @override
   String toString() {
-    return 'MessageResponseDTO(messages: $messages, count: $count, totalUnread: $totalUnread, hasMoreOlder: $hasMoreOlder, hasMoreNewer: $hasMoreNewer, firstMsgTime: $firstMsgTime, lastMsgTime: $lastMsgTime, cursors: $cursors)';
+    final _this = this as MessageResponseDTO;
+    return 'MessageResponseDTO(messages: ${_this.messages}, count: ${_this.count}, totalUnread: ${_this.totalUnread}, hasMoreOlder: ${_this.hasMoreOlder}, hasMoreNewer: ${_this.hasMoreNewer}, firstMsgTime: ${_this.firstMsgTime}, lastMsgTime: ${_this.lastMsgTime}, cursors: ${_this.cursors})';
   }
 }
 
@@ -122,7 +131,7 @@ class _$MessageResponseDTOCopyWithImpl<$Res>
     Object? lastMsgTime = freezed,
     Object? cursors = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageResponseDTO(
       messages: null == messages
           ? _self.messages
           : messages // ignore: cast_nullable_to_non_nullable
@@ -385,8 +394,7 @@ extension MessageResponseDTOPatterns on MessageResponseDTO {
 @JsonSerializable()
 class _MessageResponseDTO implements MessageResponseDTO {
   const _MessageResponseDTO(
-      {@JsonKey(name: 'messages')
-      required final List<MessageDetailModel> messages,
+      {@JsonKey(name: 'messages') required List<MessageDetailModel> messages,
       @JsonKey(name: 'count') required this.count,
       @JsonKey(name: 'total_unread') required this.totalUnread,
       @JsonKey(name: 'has_more_older') required this.hasMoreOlder,
@@ -449,7 +457,7 @@ class _MessageResponseDTO implements MessageResponseDTO {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _MessageResponseDTO &&
-            const DeepCollectionEquality().equals(other._messages, _messages) &&
+            const DeepCollectionEquality().equals(other.messages, _messages) &&
             (identical(other.count, count) || other.count == count) &&
             (identical(other.totalUnread, totalUnread) ||
                 other.totalUnread == totalUnread) &&
@@ -466,16 +474,18 @@ class _MessageResponseDTO implements MessageResponseDTO {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_messages),
-      count,
-      totalUnread,
-      hasMoreOlder,
-      hasMoreNewer,
-      firstMsgTime,
-      lastMsgTime,
-      cursors);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_messages),
+        count,
+        totalUnread,
+        hasMoreOlder,
+        hasMoreNewer,
+        firstMsgTime,
+        lastMsgTime,
+        cursors);
+  }
 
   @override
   String toString() {

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'websocket_event_entity.dart';
@@ -9,6 +9,7 @@ part of 'websocket_event_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,20 +28,26 @@ mixin _$WebSocketEventEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as WebSocketEventEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is WebSocketEventEntity &&
-            (identical(other.event, event) || other.event == event) &&
-            const DeepCollectionEquality().equals(other.data, data));
+            (identical(other.event, _this.event) ||
+                other.event == _this.event) &&
+            const DeepCollectionEquality().equals(other.data, _this.data));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, event, const DeepCollectionEquality().hash(data));
+  int get hashCode {
+    final _this = this as WebSocketEventEntity;
+    return Object.hash(runtimeType, _this.event,
+        const DeepCollectionEquality().hash(_this.data));
+  }
 
   @override
   String toString() {
-    return 'WebSocketEventEntity(event: $event, data: $data)';
+    final _this = this as WebSocketEventEntity;
+    return 'WebSocketEventEntity(event: ${_this.event}, data: ${_this.data})';
   }
 }
 
@@ -69,7 +76,7 @@ class _$WebSocketEventEntityCopyWithImpl<$Res>
     Object? event = null,
     Object? data = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(WebSocketEventEntity(
       event: null == event
           ? _self.event
           : event // ignore: cast_nullable_to_non_nullable
@@ -243,7 +250,7 @@ extension WebSocketEventEntityPatterns on WebSocketEventEntity {
 
 class _WebSocketEventEntity extends WebSocketEventEntity {
   const _WebSocketEventEntity(
-      {required this.event, required final Map<String, dynamic> data})
+      {required this.event, required Map<String, dynamic> data})
       : _data = data,
         super._();
 
@@ -272,12 +279,14 @@ class _WebSocketEventEntity extends WebSocketEventEntity {
         (other.runtimeType == runtimeType &&
             other is _WebSocketEventEntity &&
             (identical(other.event, event) || other.event == event) &&
-            const DeepCollectionEquality().equals(other._data, _data));
+            const DeepCollectionEquality().equals(other.data, _data));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, event, const DeepCollectionEquality().hash(_data));
+  int get hashCode {
+    return Object.hash(
+        runtimeType, event, const DeepCollectionEquality().hash(_data));
+  }
 
   @override
   String toString() {

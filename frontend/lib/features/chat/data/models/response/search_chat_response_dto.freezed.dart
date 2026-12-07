@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'search_chat_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'search_chat_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,22 +35,32 @@ mixin _$SearchChatResponseDTO {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as SearchChatResponseDTO;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is SearchChatResponseDTO &&
-            const DeepCollectionEquality().equals(other.chats, chats) &&
-            (identical(other.count, count) || other.count == count) &&
-            (identical(other.query, query) || other.query == query));
+            const DeepCollectionEquality().equals(other.chats, _this.chats) &&
+            (identical(other.count, _this.count) ||
+                other.count == _this.count) &&
+            (identical(other.query, _this.query) ||
+                other.query == _this.query));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(chats), count, query);
+  int get hashCode {
+    final _this = this as SearchChatResponseDTO;
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_this.chats),
+        _this.count,
+        _this.query);
+  }
 
   @override
   String toString() {
-    return 'SearchChatResponseDTO(chats: $chats, count: $count, query: $query)';
+    final _this = this as SearchChatResponseDTO;
+    return 'SearchChatResponseDTO(chats: ${_this.chats}, count: ${_this.count}, query: ${_this.query})';
   }
 }
 
@@ -82,7 +93,7 @@ class _$SearchChatResponseDTOCopyWithImpl<$Res>
     Object? count = null,
     Object? query = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(SearchChatResponseDTO(
       chats: null == chats
           ? _self.chats
           : chats // ignore: cast_nullable_to_non_nullable
@@ -272,7 +283,7 @@ extension SearchChatResponseDTOPatterns on SearchChatResponseDTO {
 @JsonSerializable()
 class _SearchChatResponseDTO implements SearchChatResponseDTO {
   const _SearchChatResponseDTO(
-      {@JsonKey(name: "chats") required final List<DirectChatModel> chats,
+      {@JsonKey(name: "chats") required List<DirectChatModel> chats,
       @JsonKey(name: "count") required this.count,
       @JsonKey(name: "query") required this.query})
       : _chats = chats;
@@ -316,15 +327,17 @@ class _SearchChatResponseDTO implements SearchChatResponseDTO {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _SearchChatResponseDTO &&
-            const DeepCollectionEquality().equals(other._chats, _chats) &&
+            const DeepCollectionEquality().equals(other.chats, _chats) &&
             (identical(other.count, count) || other.count == count) &&
             (identical(other.query, query) || other.query == query));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_chats), count, query);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, const DeepCollectionEquality().hash(_chats), count, query);
+  }
 
   @override
   String toString() {

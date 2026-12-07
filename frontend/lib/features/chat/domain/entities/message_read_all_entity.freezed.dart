@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_read_all_entity.dart';
@@ -9,6 +9,7 @@ part of 'message_read_all_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,21 +35,29 @@ mixin _$MessageReadAllEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageReadAllEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageReadAllEntity &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.chatId, chatId) || other.chatId == chatId) &&
-            (identical(other.readAt, readAt) || other.readAt == readAt));
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.chatId, _this.chatId) ||
+                other.chatId == _this.chatId) &&
+            (identical(other.readAt, _this.readAt) ||
+                other.readAt == _this.readAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, chatId, readAt);
+  int get hashCode {
+    final _this = this as MessageReadAllEntity;
+    return Object.hash(runtimeType, _this.userId, _this.chatId, _this.readAt);
+  }
 
   @override
   String toString() {
-    return 'MessageReadAllEntity(userId: $userId, chatId: $chatId, readAt: $readAt)';
+    final _this = this as MessageReadAllEntity;
+    return 'MessageReadAllEntity(userId: ${_this.userId}, chatId: ${_this.chatId}, readAt: ${_this.readAt})';
   }
 }
 
@@ -81,7 +90,7 @@ class _$MessageReadAllEntityCopyWithImpl<$Res>
     Object? chatId = null,
     Object? readAt = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageReadAllEntity(
       userId: null == userId
           ? _self.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -315,7 +324,9 @@ class _MessageReadAllEntity implements MessageReadAllEntity {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, chatId, readAt);
+  int get hashCode {
+    return Object.hash(runtimeType, userId, chatId, readAt);
+  }
 
   @override
   String toString() {

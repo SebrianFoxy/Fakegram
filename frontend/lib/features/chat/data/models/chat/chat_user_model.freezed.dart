@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chat_user_model.dart';
@@ -9,6 +9,7 @@ part of 'chat_user_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -45,50 +46,57 @@ mixin _$ChatUserModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as ChatUserModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ChatUserModel &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.surname, surname) || other.surname == surname) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.approved, approved) ||
-                other.approved == approved) &&
-            (identical(other.bio, bio) || other.bio == bio) &&
-            (identical(other.avatarUrl, avatarUrl) ||
-                other.avatarUrl == avatarUrl) &&
-            (identical(other.isOnline, isOnline) ||
-                other.isOnline == isOnline) &&
-            (identical(other.lastSeen, lastSeen) ||
-                other.lastSeen == lastSeen) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.surname, _this.surname) ||
+                other.surname == _this.surname) &&
+            (identical(other.nickname, _this.nickname) ||
+                other.nickname == _this.nickname) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.approved, _this.approved) ||
+                other.approved == _this.approved) &&
+            (identical(other.bio, _this.bio) || other.bio == _this.bio) &&
+            (identical(other.avatarUrl, _this.avatarUrl) ||
+                other.avatarUrl == _this.avatarUrl) &&
+            (identical(other.isOnline, _this.isOnline) ||
+                other.isOnline == _this.isOnline) &&
+            (identical(other.lastSeen, _this.lastSeen) ||
+                other.lastSeen == _this.lastSeen) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      name,
-      surname,
-      nickname,
-      email,
-      approved,
-      bio,
-      avatarUrl,
-      isOnline,
-      lastSeen,
-      createdAt,
-      updatedAt);
+  int get hashCode {
+    final _this = this as ChatUserModel;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.name,
+        _this.surname,
+        _this.nickname,
+        _this.email,
+        _this.approved,
+        _this.bio,
+        _this.avatarUrl,
+        _this.isOnline,
+        _this.lastSeen,
+        _this.createdAt,
+        _this.updatedAt);
+  }
 
   @override
   String toString() {
-    return 'ChatUserModel(id: $id, name: $name, surname: $surname, nickname: $nickname, email: $email, approved: $approved, bio: $bio, avatarUrl: $avatarUrl, isOnline: $isOnline, lastSeen: $lastSeen, createdAt: $createdAt, updatedAt: $updatedAt)';
+    final _this = this as ChatUserModel;
+    return 'ChatUserModel(id: ${_this.id}, name: ${_this.name}, surname: ${_this.surname}, nickname: ${_this.nickname}, email: ${_this.email}, approved: ${_this.approved}, bio: ${_this.bio}, avatarUrl: ${_this.avatarUrl}, isOnline: ${_this.isOnline}, lastSeen: ${_this.lastSeen}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
   }
 }
 
@@ -139,7 +147,7 @@ class _$ChatUserModelCopyWithImpl<$Res>
     Object? createdAt = null,
     Object? updatedAt = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(ChatUserModel(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -517,20 +525,10 @@ class _ChatUserModel extends ChatUserModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      name,
-      surname,
-      nickname,
-      email,
-      approved,
-      bio,
-      avatarUrl,
-      isOnline,
-      lastSeen,
-      createdAt,
-      updatedAt);
+  int get hashCode {
+    return Object.hash(runtimeType, id, name, surname, nickname, email,
+        approved, bio, avatarUrl, isOnline, lastSeen, createdAt, updatedAt);
+  }
 
   @override
   String toString() {

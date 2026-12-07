@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'auth_result_entity.dart';
@@ -9,6 +9,7 @@ part of 'auth_result_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,19 +28,25 @@ mixin _$AuthResultEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as AuthResultEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AuthResultEntity &&
-            (identical(other.user, user) || other.user == user) &&
-            (identical(other.token, token) || other.token == token));
+            (identical(other.user, _this.user) || other.user == _this.user) &&
+            (identical(other.token, _this.token) ||
+                other.token == _this.token));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, token);
+  int get hashCode {
+    final _this = this as AuthResultEntity;
+    return Object.hash(runtimeType, _this.user, _this.token);
+  }
 
   @override
   String toString() {
-    return 'AuthResultEntity(user: $user, token: $token)';
+    final _this = this as AuthResultEntity;
+    return 'AuthResultEntity(user: ${_this.user}, token: ${_this.token})';
   }
 }
 
@@ -71,7 +78,7 @@ class _$AuthResultEntityCopyWithImpl<$Res>
     Object? user = null,
     Object? token = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(AuthResultEntity(
       user: null == user
           ? _self.user
           : user // ignore: cast_nullable_to_non_nullable
@@ -290,7 +297,9 @@ class _AuthResultEntity extends AuthResultEntity {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, token);
+  int get hashCode {
+    return Object.hash(runtimeType, user, token);
+  }
 
   @override
   String toString() {

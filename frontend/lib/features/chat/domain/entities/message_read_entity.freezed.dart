@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_read_entity.dart';
@@ -9,6 +9,7 @@ part of 'message_read_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -36,24 +37,32 @@ mixin _$MessageReadEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageReadEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageReadEntity &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.chatId, chatId) || other.chatId == chatId) &&
-            (identical(other.lastReadMessageId, lastReadMessageId) ||
-                other.lastReadMessageId == lastReadMessageId) &&
-            (identical(other.readAt, readAt) || other.readAt == readAt));
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.chatId, _this.chatId) ||
+                other.chatId == _this.chatId) &&
+            (identical(other.lastReadMessageId, _this.lastReadMessageId) ||
+                other.lastReadMessageId == _this.lastReadMessageId) &&
+            (identical(other.readAt, _this.readAt) ||
+                other.readAt == _this.readAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, userId, chatId, lastReadMessageId, readAt);
+  int get hashCode {
+    final _this = this as MessageReadEntity;
+    return Object.hash(runtimeType, _this.userId, _this.chatId,
+        _this.lastReadMessageId, _this.readAt);
+  }
 
   @override
   String toString() {
-    return 'MessageReadEntity(userId: $userId, chatId: $chatId, lastReadMessageId: $lastReadMessageId, readAt: $readAt)';
+    final _this = this as MessageReadEntity;
+    return 'MessageReadEntity(userId: ${_this.userId}, chatId: ${_this.chatId}, lastReadMessageId: ${_this.lastReadMessageId}, readAt: ${_this.readAt})';
   }
 }
 
@@ -88,7 +97,7 @@ class _$MessageReadEntityCopyWithImpl<$Res>
     Object? lastReadMessageId = null,
     Object? readAt = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageReadEntity(
       userId: null == userId
           ? _self.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -337,8 +346,9 @@ class _MessageReadEntity implements MessageReadEntity {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, userId, chatId, lastReadMessageId, readAt);
+  int get hashCode {
+    return Object.hash(runtimeType, userId, chatId, lastReadMessageId, readAt);
+  }
 
   @override
   String toString() {
