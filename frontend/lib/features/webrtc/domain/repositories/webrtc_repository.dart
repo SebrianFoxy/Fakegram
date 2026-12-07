@@ -17,6 +17,4 @@ abstract class WebrtcRepository {
   });
 
   bool isConnected(String peerId);
-
-  Future<String> requestHandshake(String remoteUserId);
 }

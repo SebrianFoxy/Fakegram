@@ -30,6 +30,18 @@ final dhtUdpClientProvider = Provider<DhtUdpClient>((ref) {
     serverPort: ApiConfig.bootstrapPort,
   );
   ref.onDispose(() => unawaited(client.dispose()));
+
+  ref.listen<AsyncValue<dynamic>>(
+    currentIdentityProvider,
+        (_, identityAsync) {
+      final identity = identityAsync.value;
+      if (identity != null) {
+        unawaited(client.start(myPeerId: identity.peerId as String));
+      }
+    },
+    fireImmediately: true,
+  );
+
   return client;
 });
 
@@ -41,10 +53,12 @@ final p2pSignalingDatasourceProvider = Provider<SignalingDatasource>((ref) {
 });
 
 final peerConnectionPoolProvider = Provider<PeerConnectionPool>((ref) {
-  final signaling = ref.watch(p2pSignalingDatasourceProvider);
+  final wsSignaling = ref.watch(websocketSignalingDatasourceProvider);
+  final udpSignaling = ref.watch(p2pSignalingDatasourceProvider);
 
   final pool = PeerConnectionPool(
-    signaling: signaling,
+    wsSignaling: wsSignaling,
+    udpSignaling: udpSignaling,
     getMyPeerId: () async {
       final identity = await ref.read(currentIdentityProvider.future);
       if (identity == null) throw StateError('Current identity is not available');

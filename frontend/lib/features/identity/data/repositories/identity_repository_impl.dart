@@ -57,10 +57,7 @@ class IdentityRepositoryImpl implements IdentityRepository {
   }
 
   @override
-  Future<Identity?> loadCurrentIdentity() async {
-    final userId = await _secureStorage.read(key: _currentUserIdKey);
-    if (userId == null) return null;
-
+  Future<Identity?> loadIdentityForUser(String userId) async {
     final mnemonic = await _secureStorage.read(key: _mnemonicKey(userId));
     final devicePrivB64 = await _secureStorage.read(key: _deviceKey(userId));
     if (mnemonic == null || devicePrivB64 == null) return null;

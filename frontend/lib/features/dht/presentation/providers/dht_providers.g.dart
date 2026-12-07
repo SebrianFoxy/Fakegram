@@ -41,7 +41,7 @@ final class DhtRepositoryProvider extends $FunctionalProvider<
   }
 }
 
-String _$dhtRepositoryHash() => r'ab2394a9f0672dbd36de2949246d30393e7d1fb7';
+String _$dhtRepositoryHash() => r'0aa543926b397a62282f86d792a7423401fd2270';
 
 @ProviderFor(dhtPublishProfile)
 final dhtPublishProfileProvider = DhtPublishProfileProvider._();
@@ -74,4 +74,4 @@ final class DhtPublishProfileProvider
   }
 }
 
-String _$dhtPublishProfileHash() => r'5361f0e88d4a83564645316f02dafc3b876a3d80';
+String _$dhtPublishProfileHash() => r'd7d4cf2d763f5b62dd6ab8cabfbf29e2c3464934';

@@ -49,7 +49,7 @@ final class ServerHandshakeResolverProvider
 }
 
 String _$serverHandshakeResolverHash() =>
-    r'93feb289103f116c00699949b1ee0225328c433f';
+    r'1e49eb4365dd85fff65feb328b03b60b1b385d95';
 
 @ProviderFor(dhtResolver)
 final dhtResolverProvider = DhtResolverProvider._();
@@ -134,4 +134,4 @@ final class P2pConnectionManagerProvider extends $FunctionalProvider<
 }
 
 String _$p2pConnectionManagerHash() =>
-    r'36574b12515e3be550b01a585461b23cad1ffd19';
+    r'75779600ca0f52c216db0f0ccafa02c5d1bef38f';

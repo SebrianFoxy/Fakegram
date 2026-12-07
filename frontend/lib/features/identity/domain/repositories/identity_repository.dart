@@ -10,7 +10,7 @@ abstract interface class IdentityRepository {
     required String userId,
   });
 
-  Future<Identity?> loadCurrentIdentity();
+  Future<Identity?> loadIdentityForUser(String userId);
 
   Future<void> deleteIdentity(String userId);
 }

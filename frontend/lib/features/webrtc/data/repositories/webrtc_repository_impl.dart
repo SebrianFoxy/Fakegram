@@ -69,8 +69,4 @@ class WebrtcRepositoryImpl implements WebrtcRepository {
   @override
   bool isConnected(String peerId) =>
       _pool.isConnected(peerId);
-
-  @override
-  Future<String> requestHandshake(String remoteUserId) =>
-      _pool.requestHandshake(remoteUserId);
 }

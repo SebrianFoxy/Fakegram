@@ -84,4 +84,4 @@ final class CurrentIdentityProvider extends $FunctionalProvider<
   }
 }
 
-String _$currentIdentityHash() => r'39149e7757860d4b9e9d3f568105a04bbbedbb38';
+String _$currentIdentityHash() => r'0e58b1114b9940767a8b8a904bd599557bc75350';

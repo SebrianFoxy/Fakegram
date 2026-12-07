@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:fakegram/features/auth/data/datasources/local/user_local_datasource.dart';
 import 'package:fakegram/features/auth/domain/repositories/auth_repository.dart';
@@ -12,6 +14,7 @@ import '../../../dht/presentation/providers/dht_providers.dart';
 import '../../../identity/presentation/providers/identity_providers.dart';
 import '../../../webrtc/presentation/providers/webrtc_providers.dart';
 import '../../../websocket/presentation/notifier/websocket_notifier.dart';
+import '../../domain/services/user_service.dart';
 import '../providers/user_providers.dart';
 
 part 'auth_notifier.freezed.dart';
@@ -22,12 +25,6 @@ part 'auth_state.dart';
 class AuthNotifier extends _$AuthNotifier {
   @override
   AuthState build() {
-    ref.listen<String?>(currentUserIdProvider, (prev, next) {
-      if (next != null && next != prev) {
-        _publishDhtProfile(next);
-      }
-    });
-
     _checkAuth();
     return const AuthState.loading();
   }
@@ -36,9 +33,10 @@ class AuthNotifier extends _$AuthNotifier {
     try{
       await getIt<AuthRepository>().refreshTokenUpdate();
 
-      final userId = ref.read(currentUserIdProvider);
+      final userId = await getIt<UserService>().getUserId();
       if (userId != null) {
         await _ensureIdentityExists(userId);
+        unawaited(_publishDhtProfile(userId));
       }
 
       state = AuthState.authenticated();
@@ -72,9 +70,10 @@ class AuthNotifier extends _$AuthNotifier {
       final authRepository = getIt<AuthRepository>();
       final result = await authRepository.login(email: email, password: password);
 
-      await _ensureIdentityExists(result.user.id);
-
       ref.read(currentUserIdProvider.notifier).setUserId(result.user.id);
+
+      await _ensureIdentityExists(result.user.id);
+      unawaited(_publishDhtProfile(result.user.id));
 
       state = AuthState.authenticated();
 
@@ -167,24 +166,22 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<void> _publishDhtProfile(String userId) async {
-    Future.microtask(() async {
-      try {
-        final identity = await ref.read(currentIdentityProvider.future);
-        if (identity == null) {
-          debugPrint('[Auth] DHT publish skipped: no identity');
-          return;
-        }
-        await ref.read(dhtPublishProfileProvider.future);
-        debugPrint('✅ [Auth] DHT profile published for $userId');
-      } catch (e) {
-        debugPrint('⚠️ [Auth] DHT publish failed: $e');
+    try {
+      final identity = await ref.read(currentIdentityProvider.future);
+      if (identity == null) {
+        debugPrint('[Auth] DHT publish skipped: no identity');
+        return;
       }
-    });
+      await ref.read(dhtPublishProfileProvider.future);
+      debugPrint('✅ [Auth] DHT profile published for $userId');
+    } catch (e) {
+      debugPrint('⚠️ [Auth] DHT publish failed: $e');
+    }
   }
 
   Future<void> _ensureIdentityExists(String serverUserId) async {
     final repo = ref.read(identityRepositoryProvider);
-    final existing = await repo.loadCurrentIdentity();
+    final existing = await repo.loadIdentityForUser(serverUserId);
     if (existing != null) {
       debugPrint('[Identity] already exists: peerId=${existing.peerId}');
       return;
