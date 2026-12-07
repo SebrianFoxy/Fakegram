@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_detail_model.dart';
@@ -9,6 +9,7 @@ part of 'message_detail_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -55,55 +56,64 @@ mixin _$MessageDetailModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageDetailModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageDetailModel &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.chatId, chatId) || other.chatId == chatId) &&
-            (identical(other.senderId, senderId) ||
-                other.senderId == senderId) &&
-            (identical(other.messageText, messageText) ||
-                other.messageText == messageText) &&
-            (identical(other.messageType, messageType) ||
-                other.messageType == messageType) &&
-            (identical(other.replyToMessageId, replyToMessageId) ||
-                other.replyToMessageId == replyToMessageId) &&
-            (identical(other.isEdited, isEdited) ||
-                other.isEdited == isEdited) &&
-            (identical(other.isDeleted, isDeleted) ||
-                other.isDeleted == isDeleted) &&
-            (identical(other.isRead, isRead) || other.isRead == isRead) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.readAt, readAt) || other.readAt == readAt) &&
-            const DeepCollectionEquality().equals(other.readBy, readBy) &&
-            (identical(other.sender, sender) || other.sender == sender) &&
-            (identical(other.replyToMessage, replyToMessage) ||
-                other.replyToMessage == replyToMessage));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.chatId, _this.chatId) ||
+                other.chatId == _this.chatId) &&
+            (identical(other.senderId, _this.senderId) ||
+                other.senderId == _this.senderId) &&
+            (identical(other.messageText, _this.messageText) ||
+                other.messageText == _this.messageText) &&
+            (identical(other.messageType, _this.messageType) ||
+                other.messageType == _this.messageType) &&
+            (identical(other.replyToMessageId, _this.replyToMessageId) ||
+                other.replyToMessageId == _this.replyToMessageId) &&
+            (identical(other.isEdited, _this.isEdited) ||
+                other.isEdited == _this.isEdited) &&
+            (identical(other.isDeleted, _this.isDeleted) ||
+                other.isDeleted == _this.isDeleted) &&
+            (identical(other.isRead, _this.isRead) ||
+                other.isRead == _this.isRead) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.readAt, _this.readAt) ||
+                other.readAt == _this.readAt) &&
+            const DeepCollectionEquality().equals(other.readBy, _this.readBy) &&
+            (identical(other.sender, _this.sender) ||
+                other.sender == _this.sender) &&
+            (identical(other.replyToMessage, _this.replyToMessage) ||
+                other.replyToMessage == _this.replyToMessage));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      chatId,
-      senderId,
-      messageText,
-      messageType,
-      replyToMessageId,
-      isEdited,
-      isDeleted,
-      isRead,
-      createdAt,
-      readAt,
-      const DeepCollectionEquality().hash(readBy),
-      sender,
-      replyToMessage);
+  int get hashCode {
+    final _this = this as MessageDetailModel;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.chatId,
+        _this.senderId,
+        _this.messageText,
+        _this.messageType,
+        _this.replyToMessageId,
+        _this.isEdited,
+        _this.isDeleted,
+        _this.isRead,
+        _this.createdAt,
+        _this.readAt,
+        const DeepCollectionEquality().hash(_this.readBy),
+        _this.sender,
+        _this.replyToMessage);
+  }
 
   @override
   String toString() {
-    return 'MessageDetailModel(id: $id, chatId: $chatId, senderId: $senderId, messageText: $messageText, messageType: $messageType, replyToMessageId: $replyToMessageId, isEdited: $isEdited, isDeleted: $isDeleted, isRead: $isRead, createdAt: $createdAt, readAt: $readAt, readBy: $readBy, sender: $sender, replyToMessage: $replyToMessage)';
+    final _this = this as MessageDetailModel;
+    return 'MessageDetailModel(id: ${_this.id}, chatId: ${_this.chatId}, senderId: ${_this.senderId}, messageText: ${_this.messageText}, messageType: ${_this.messageType}, replyToMessageId: ${_this.replyToMessageId}, isEdited: ${_this.isEdited}, isDeleted: ${_this.isDeleted}, isRead: ${_this.isRead}, createdAt: ${_this.createdAt}, readAt: ${_this.readAt}, readBy: ${_this.readBy}, sender: ${_this.sender}, replyToMessage: ${_this.replyToMessage})';
   }
 }
 
@@ -164,7 +174,7 @@ class _$MessageDetailModelCopyWithImpl<$Res>
     Object? sender = null,
     Object? replyToMessage = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageDetailModel(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -519,7 +529,7 @@ class _MessageDetailModel extends MessageDetailModel {
       @JsonKey(name: 'created_at') required this.createdAt,
       @JsonKey(name: 'read_at') required this.readAt,
       @JsonKey(name: 'read_by', defaultValue: [])
-      final List<MessageReadInfoModel>? readBy,
+      List<MessageReadInfoModel>? readBy,
       @JsonKey(name: 'sender') required this.sender,
       @JsonKey(name: 'reply_to_message', defaultValue: null)
       this.replyToMessage})
@@ -616,7 +626,7 @@ class _MessageDetailModel extends MessageDetailModel {
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.readAt, readAt) || other.readAt == readAt) &&
-            const DeepCollectionEquality().equals(other._readBy, _readBy) &&
+            const DeepCollectionEquality().equals(other.readBy, _readBy) &&
             (identical(other.sender, sender) || other.sender == sender) &&
             (identical(other.replyToMessage, replyToMessage) ||
                 other.replyToMessage == replyToMessage));
@@ -624,22 +634,24 @@ class _MessageDetailModel extends MessageDetailModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      chatId,
-      senderId,
-      messageText,
-      messageType,
-      replyToMessageId,
-      isEdited,
-      isDeleted,
-      isRead,
-      createdAt,
-      readAt,
-      const DeepCollectionEquality().hash(_readBy),
-      sender,
-      replyToMessage);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        id,
+        chatId,
+        senderId,
+        messageText,
+        messageType,
+        replyToMessageId,
+        isEdited,
+        isDeleted,
+        isRead,
+        createdAt,
+        readAt,
+        const DeepCollectionEquality().hash(_readBy),
+        sender,
+        replyToMessage);
+  }
 
   @override
   String toString() {

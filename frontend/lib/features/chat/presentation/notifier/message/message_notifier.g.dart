@@ -10,11 +10,11 @@ part of 'message_notifier.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(MessageNotifier)
-const messageProvider = MessageNotifierProvider._();
+final messageProvider = MessageNotifierProvider._();
 
 final class MessageNotifierProvider
     extends $NotifierProvider<MessageNotifier, MessageState> {
-  const MessageNotifierProvider._()
+  MessageNotifierProvider._()
       : super(
           from: null,
           argument: null,
@@ -41,20 +41,19 @@ final class MessageNotifierProvider
   }
 }
 
-String _$messageNotifierHash() => r'c56c246d4767fbf776684b0d812714afd07bfbf0';
+String _$messageNotifierHash() => r'38a91e573b8af86b0f863603546ef46ebc75d0e5';
 
 abstract class _$MessageNotifier extends $Notifier<MessageState> {
   MessageState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<MessageState, MessageState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<MessageState, MessageState>,
         MessageState,
         Object?,
         Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

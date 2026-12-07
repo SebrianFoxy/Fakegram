@@ -4,6 +4,7 @@ import 'package:fakegram/features/websocket/domain/entities/websocket_event_enti
 import 'package:fakegram/features/websocket/domain/entities/websocket_message_entity.dart';
 import 'package:fakegram/features/websocket/domain/repository/websocket_repository.dart';
 import 'package:flutter/foundation.dart';
+import '../../../../core/config/api_config.dart';
 import '../../../auth/domain/services/token_service.dart';
 
 
@@ -18,6 +19,13 @@ class WebSocketRepositoryImpl implements WebSocketRepository {
   StreamController<bool>.broadcast();
 
   Timer? _reconnectTimer;
+  int _reconnectAttempts = 0;
+
+  static const _reconnectDelays = [
+    Duration(seconds: 3),
+    Duration(seconds: 5),
+    Duration(seconds: 30),
+  ];
 
   bool _connectionStatus = false;
   bool _isConnecting = false;
@@ -198,10 +206,10 @@ class WebSocketRepositoryImpl implements WebSocketRepository {
 
       String url;
       if (kIsWeb) {
-        url = 'ws://localhost:8080/api/v1/ws-web?token=$token';
+        url = '${ApiConfig.wsBaseUrl}/ws-web?token=$token';
         debugPrint('WEB: Connecting to $url');
       } else {
-        url = 'ws://localhost:8080/api/v1/ws';
+        url = '${ApiConfig.wsBaseUrl}/ws';
         debugPrint('DESKTOP: Connecting to $url (token in Authorization header)');
       }
 
@@ -211,6 +219,9 @@ class WebSocketRepositoryImpl implements WebSocketRepository {
           throw TimeoutException('WebSocket connection timeout');
         },
       );
+
+      _connectionStatus = true;
+      _reconnectAttempts = 0;
 
       if (kDebugMode) {
         print('WebSocketRepository: Connection confirmed');
@@ -242,11 +253,14 @@ class WebSocketRepositoryImpl implements WebSocketRepository {
       return;
     }
 
+    final delay = _nextReconnectDelay();
+    _reconnectAttempts++;
+
     if (kDebugMode) {
-      print('WebSocketRepository: Scheduling reconnect in 3 seconds');
+      print('[WS] reconnect in ${delay.inSeconds}s (attempt $_reconnectAttempts)');
     }
 
-    _reconnectTimer = Timer(const Duration(seconds: 3), () async {
+    _reconnectTimer = Timer(delay, () async {
       _reconnectTimer = null;
       if (!_shouldAutoReconnect || _connectionStatus || _isConnecting) {
         return;
@@ -326,13 +340,9 @@ class WebSocketRepositoryImpl implements WebSocketRepository {
         );
         _webSocketService.sendMessage(message);
 
-        if (kDebugMode) {
-          print('📤 Sent read receipt: chat=$chatId, message=$messageId');
-        }
+        debugPrint('📤 Sent read receipt: chat=$chatId, message=$messageId');
       } catch (e) {
-        if (kDebugMode) {
-          print('Failed to send message_read: $e');
-        }
+        debugPrint('Failed to send message_read: $e');
       }
     }
   }
@@ -349,15 +359,59 @@ class WebSocketRepositoryImpl implements WebSocketRepository {
         );
         _webSocketService.sendMessage(message);
 
-        if (kDebugMode) {
-          print('📤 Sent read receipt: chat=$chatId');
-        }
+        debugPrint('📤 Sent read receipt: chat=$chatId');
       } catch (e) {
-        if (kDebugMode) {
-          print('Failed to send message_read_all: $e');
-        }
+        debugPrint('Failed to send message_read_all: $e');
       }
     }
+  }
+
+  @override
+  Future<void> sendP2PSignal(Map<String, dynamic> payload) async {
+    if (!_connectionStatus) {
+      return;
+    }
+
+    try {
+      final message = WebSocketMessageEntity(
+        type: 'p2p_signal',
+        payload: payload,
+      );
+
+      _webSocketService.sendMessage(message);
+
+      debugPrint(
+        '📡 Sent P2P signal: '
+            '${payload['kind']} → ${payload['recipient_id']}',
+      );
+    } catch (e, stack) {
+      if (kDebugMode) {
+        print(
+          '❌ Failed to send p2p_signal: $e',
+        );
+        print(stack);
+      }
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> triggerReconnect() async {
+    debugPrint('[WS] manual reconnect triggered');
+
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    _reconnectAttempts = 0;
+
+    if (_connectionStatus) return;
+
+    await connect();
+  }
+
+  Duration _nextReconnectDelay() {
+    final idx = _reconnectAttempts.clamp(0, _reconnectDelays.length - 1);
+    return _reconnectDelays[idx];
   }
 
   void dispose() {

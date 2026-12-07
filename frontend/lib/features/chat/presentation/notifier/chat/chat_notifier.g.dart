@@ -10,11 +10,11 @@ part of 'chat_notifier.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(ChatNotifier)
-const chatProvider = ChatNotifierProvider._();
+final chatProvider = ChatNotifierProvider._();
 
 final class ChatNotifierProvider
     extends $NotifierProvider<ChatNotifier, ChatState> {
-  const ChatNotifierProvider._()
+  ChatNotifierProvider._()
       : super(
           from: null,
           argument: null,
@@ -41,17 +41,97 @@ final class ChatNotifierProvider
   }
 }
 
-String _$chatNotifierHash() => r'de47fe1ed83cfe060cee146b77619b79ec7f1c67';
+String _$chatNotifierHash() => r'b8c3efad79244fce839fd9f32232b3e9cac6ba7d';
 
 abstract class _$ChatNotifier extends $Notifier<ChatState> {
   ChatState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ChatState, ChatState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<ChatState, ChatState>, ChatState, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
+}
+
+@ProviderFor(chatById)
+final chatByIdProvider = ChatByIdFamily._();
+
+final class ChatByIdProvider extends $FunctionalProvider<DirectChatEntity?,
+    DirectChatEntity?, DirectChatEntity?> with $Provider<DirectChatEntity?> {
+  ChatByIdProvider._(
+      {required ChatByIdFamily super.from, required String super.argument})
+      : super(
+          retry: null,
+          name: r'chatByIdProvider',
+          isAutoDispose: true,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$chatByIdHash();
+
+  @override
+  String toString() {
+    return r'chatByIdProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<DirectChatEntity?> $createElement(
+          $ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  DirectChatEntity? create(Ref ref) {
+    final argument = this.argument as String;
+    return chatById(
+      ref,
+      argument,
+    );
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DirectChatEntity? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DirectChatEntity?>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ChatByIdProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$chatByIdHash() => r'92263ad5e6e350e2b746df2013bece2ae82f450e';
+
+final class ChatByIdFamily extends $Family
+    with $FunctionalFamilyOverride<DirectChatEntity?, String> {
+  ChatByIdFamily._()
+      : super(
+          retry: null,
+          name: r'chatByIdProvider',
+          dependencies: null,
+          $allTransitiveDependencies: null,
+          isAutoDispose: true,
+        );
+
+  ChatByIdProvider call(
+    String chatId,
+  ) =>
+      ChatByIdProvider._(argument: chatId, from: this);
+
+  @override
+  String toString() => r'chatByIdProvider';
 }

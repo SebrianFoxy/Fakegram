@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'pagination_messages_entity.dart';
@@ -9,6 +9,7 @@ part of 'pagination_messages_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -34,43 +35,50 @@ mixin _$PaginationMessagesEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as PaginationMessagesEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is PaginationMessagesEntity &&
-            const DeepCollectionEquality().equals(other.messages, messages) &&
-            (identical(other.count, count) || other.count == count) &&
-            (identical(other.totalUnread, totalUnread) ||
-                other.totalUnread == totalUnread) &&
-            (identical(other.hasMoreOlder, hasMoreOlder) ||
-                other.hasMoreOlder == hasMoreOlder) &&
-            (identical(other.hasMoreNewer, hasMoreNewer) ||
-                other.hasMoreNewer == hasMoreNewer) &&
-            (identical(other.firstMsgTime, firstMsgTime) ||
-                other.firstMsgTime == firstMsgTime) &&
-            (identical(other.lastMsgTime, lastMsgTime) ||
-                other.lastMsgTime == lastMsgTime) &&
-            (identical(other.olderCursor, olderCursor) ||
-                other.olderCursor == olderCursor) &&
-            (identical(other.newerCursor, newerCursor) ||
-                other.newerCursor == newerCursor));
+            const DeepCollectionEquality()
+                .equals(other.messages, _this.messages) &&
+            (identical(other.count, _this.count) ||
+                other.count == _this.count) &&
+            (identical(other.totalUnread, _this.totalUnread) ||
+                other.totalUnread == _this.totalUnread) &&
+            (identical(other.hasMoreOlder, _this.hasMoreOlder) ||
+                other.hasMoreOlder == _this.hasMoreOlder) &&
+            (identical(other.hasMoreNewer, _this.hasMoreNewer) ||
+                other.hasMoreNewer == _this.hasMoreNewer) &&
+            (identical(other.firstMsgTime, _this.firstMsgTime) ||
+                other.firstMsgTime == _this.firstMsgTime) &&
+            (identical(other.lastMsgTime, _this.lastMsgTime) ||
+                other.lastMsgTime == _this.lastMsgTime) &&
+            (identical(other.olderCursor, _this.olderCursor) ||
+                other.olderCursor == _this.olderCursor) &&
+            (identical(other.newerCursor, _this.newerCursor) ||
+                other.newerCursor == _this.newerCursor));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(messages),
-      count,
-      totalUnread,
-      hasMoreOlder,
-      hasMoreNewer,
-      firstMsgTime,
-      lastMsgTime,
-      olderCursor,
-      newerCursor);
+  int get hashCode {
+    final _this = this as PaginationMessagesEntity;
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_this.messages),
+        _this.count,
+        _this.totalUnread,
+        _this.hasMoreOlder,
+        _this.hasMoreNewer,
+        _this.firstMsgTime,
+        _this.lastMsgTime,
+        _this.olderCursor,
+        _this.newerCursor);
+  }
 
   @override
   String toString() {
-    return 'PaginationMessagesEntity(messages: $messages, count: $count, totalUnread: $totalUnread, hasMoreOlder: $hasMoreOlder, hasMoreNewer: $hasMoreNewer, firstMsgTime: $firstMsgTime, lastMsgTime: $lastMsgTime, olderCursor: $olderCursor, newerCursor: $newerCursor)';
+    final _this = this as PaginationMessagesEntity;
+    return 'PaginationMessagesEntity(messages: ${_this.messages}, count: ${_this.count}, totalUnread: ${_this.totalUnread}, hasMoreOlder: ${_this.hasMoreOlder}, hasMoreNewer: ${_this.hasMoreNewer}, firstMsgTime: ${_this.firstMsgTime}, lastMsgTime: ${_this.lastMsgTime}, olderCursor: ${_this.olderCursor}, newerCursor: ${_this.newerCursor})';
   }
 }
 
@@ -115,7 +123,7 @@ class _$PaginationMessagesEntityCopyWithImpl<$Res>
     Object? olderCursor = freezed,
     Object? newerCursor = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(PaginationMessagesEntity(
       messages: null == messages
           ? _self.messages
           : messages // ignore: cast_nullable_to_non_nullable
@@ -374,7 +382,7 @@ extension PaginationMessagesEntityPatterns on PaginationMessagesEntity {
 
 class _PaginationMessagesEntity extends PaginationMessagesEntity {
   const _PaginationMessagesEntity(
-      {required final List<MessageEntity> messages,
+      {required List<MessageEntity> messages,
       required this.count,
       required this.totalUnread,
       required this.hasMoreOlder,
@@ -425,7 +433,7 @@ class _PaginationMessagesEntity extends PaginationMessagesEntity {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _PaginationMessagesEntity &&
-            const DeepCollectionEquality().equals(other._messages, _messages) &&
+            const DeepCollectionEquality().equals(other.messages, _messages) &&
             (identical(other.count, count) || other.count == count) &&
             (identical(other.totalUnread, totalUnread) ||
                 other.totalUnread == totalUnread) &&
@@ -444,17 +452,19 @@ class _PaginationMessagesEntity extends PaginationMessagesEntity {
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_messages),
-      count,
-      totalUnread,
-      hasMoreOlder,
-      hasMoreNewer,
-      firstMsgTime,
-      lastMsgTime,
-      olderCursor,
-      newerCursor);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        const DeepCollectionEquality().hash(_messages),
+        count,
+        totalUnread,
+        hasMoreOlder,
+        hasMoreNewer,
+        firstMsgTime,
+        lastMsgTime,
+        olderCursor,
+        newerCursor);
+  }
 
   @override
   String toString() {

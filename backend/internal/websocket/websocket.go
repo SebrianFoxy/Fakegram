@@ -25,7 +25,7 @@ func NewWebSocketManager(
 	messageService.SetNotifier(messageNotifier, chatNotifier)
 	chatService.SetNotifier(chatNotifier)
 	
-	messageHandlers := handlers.NewMessageHandlers(messageService)
+	messageHandlers := handlers.NewMessageHandlers(messageService, p)
 	
 	r := events.NewRouter()
 	r.Register("new_message", messageHandlers.CreateNewMessageHandler())
@@ -33,6 +33,8 @@ func NewWebSocketManager(
 	r.Register("message_read_all", messageHandlers.CreateMessageReadAllHandler())
 	r.Register("message_delete", messageHandlers.CreateDeleteMessageHandler())
 	r.Register("message_edit", messageHandlers.CreateEditMessageHandler())
+	
+	r.Register("p2p_signal", messageHandlers.CreateP2PSignalHandler())
 	
 	h := handlers.NewWebSocketHandler(p, r, tokenService, chatService)
 	

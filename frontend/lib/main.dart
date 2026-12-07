@@ -4,11 +4,27 @@ import 'package:fakegram/core/theme/app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:window_manager/window_manager.dart';
 import 'core/di/service_locator.dart' as di;
 
+// Future<void> _clearAllForTesting() async {
+//   debugPrint('🧪 [TEST] Clearing all identity data...');
+//   try {
+//     const secureStorage = FlutterSecureStorage();
+//     await secureStorage.deleteAll();
+//
+//     debugPrint('🧪 [TEST] Secure storage and prefs cleared');
+//   } catch (e) {
+//     debugPrint('🧪 [TEST] Clear failed: $e');
+//   }
+// }
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // await _clearAllForTesting();
 
   await di.initDependencies();
 

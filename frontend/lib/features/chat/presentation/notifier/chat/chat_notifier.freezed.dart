@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chat_notifier.dart';
@@ -9,6 +9,7 @@ part of 'chat_notifier.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -290,7 +291,7 @@ class ChatStateInitial extends ChatState {
 
 class ChatStateSuccessLoading extends ChatState {
   const ChatStateSuccessLoading(
-      {required final List<DirectChatEntity> chats, this.error})
+      {required List<DirectChatEntity> chats, this.error})
       : _chats = chats,
         super._();
 
@@ -316,13 +317,15 @@ class ChatStateSuccessLoading extends ChatState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ChatStateSuccessLoading &&
-            const DeepCollectionEquality().equals(other._chats, _chats) &&
+            const DeepCollectionEquality().equals(other.chats, _chats) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_chats), error);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, const DeepCollectionEquality().hash(_chats), error);
+  }
 
   @override
   String toString() {
@@ -411,8 +414,9 @@ class ChatStateError extends ChatState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(error));
+  int get hashCode {
+    return Object.hash(runtimeType, const DeepCollectionEquality().hash(error));
+  }
 
   @override
   String toString() {
@@ -453,7 +457,7 @@ class _$ChatStateErrorCopyWithImpl<$Res>
 /// @nodoc
 
 class ChatStateSearchSuccess extends ChatState {
-  const ChatStateSearchSuccess({required final List<DirectChatEntity> chats})
+  const ChatStateSearchSuccess({required List<DirectChatEntity> chats})
       : _chats = chats,
         super._();
 
@@ -477,12 +481,14 @@ class ChatStateSearchSuccess extends ChatState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ChatStateSearchSuccess &&
-            const DeepCollectionEquality().equals(other._chats, _chats));
+            const DeepCollectionEquality().equals(other.chats, _chats));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_chats));
+  int get hashCode {
+    return Object.hash(
+        runtimeType, const DeepCollectionEquality().hash(_chats));
+  }
 
   @override
   String toString() {

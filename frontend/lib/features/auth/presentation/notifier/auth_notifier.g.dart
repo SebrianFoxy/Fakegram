@@ -10,11 +10,11 @@ part of 'auth_notifier.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AuthNotifier)
-const authProvider = AuthNotifierProvider._();
+final authProvider = AuthNotifierProvider._();
 
 final class AuthNotifierProvider
     extends $NotifierProvider<AuthNotifier, AuthState> {
-  const AuthNotifierProvider._()
+  AuthNotifierProvider._()
       : super(
           from: null,
           argument: null,
@@ -41,17 +41,16 @@ final class AuthNotifierProvider
   }
 }
 
-String _$authNotifierHash() => r'ea646a2ba72a806a4ef6796ea91696dd40b7e4b4';
+String _$authNotifierHash() => r'7c45ba680e342c8baed3967931bf6dd0efc20fa4';
 
 abstract class _$AuthNotifier extends $Notifier<AuthState> {
   AuthState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AuthState, AuthState>;
     final element = ref.element as $ClassProviderElement<
         AnyNotifier<AuthState, AuthState>, AuthState, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'direct_chat_model.dart';
@@ -9,6 +9,7 @@ part of 'direct_chat_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,8 +28,10 @@ mixin _$DirectChatModel {
   int get unreadCount;
   @JsonKey(name: 'other_user')
   ChatUserModel? get otherUser;
+  @JsonKey(name: 'created_at')
+  DateTime? get createdAt;
   @JsonKey(name: 'updated_at')
-  DateTime get updatedAt;
+  DateTime? get updatedAt;
 
   /// Create a copy of DirectChatModel
   /// with the given fields replaced by the non-null parameter values.
@@ -43,33 +46,50 @@ mixin _$DirectChatModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as DirectChatModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is DirectChatModel &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.chatType, chatType) ||
-                other.chatType == chatType) &&
-            (identical(other.title, title) || other.title == title) &&
-            (identical(other.avatarUrl, avatarUrl) ||
-                other.avatarUrl == avatarUrl) &&
-            (identical(other.lastMessage, lastMessage) ||
-                other.lastMessage == lastMessage) &&
-            (identical(other.unreadCount, unreadCount) ||
-                other.unreadCount == unreadCount) &&
-            (identical(other.otherUser, otherUser) ||
-                other.otherUser == otherUser) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.chatType, _this.chatType) ||
+                other.chatType == _this.chatType) &&
+            (identical(other.title, _this.title) ||
+                other.title == _this.title) &&
+            (identical(other.avatarUrl, _this.avatarUrl) ||
+                other.avatarUrl == _this.avatarUrl) &&
+            (identical(other.lastMessage, _this.lastMessage) ||
+                other.lastMessage == _this.lastMessage) &&
+            (identical(other.unreadCount, _this.unreadCount) ||
+                other.unreadCount == _this.unreadCount) &&
+            (identical(other.otherUser, _this.otherUser) ||
+                other.otherUser == _this.otherUser) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, chatType, title, avatarUrl,
-      lastMessage, unreadCount, otherUser, updatedAt);
+  int get hashCode {
+    final _this = this as DirectChatModel;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.chatType,
+        _this.title,
+        _this.avatarUrl,
+        _this.lastMessage,
+        _this.unreadCount,
+        _this.otherUser,
+        _this.createdAt,
+        _this.updatedAt);
+  }
 
   @override
   String toString() {
-    return 'DirectChatModel(id: $id, chatType: $chatType, title: $title, avatarUrl: $avatarUrl, lastMessage: $lastMessage, unreadCount: $unreadCount, otherUser: $otherUser, updatedAt: $updatedAt)';
+    final _this = this as DirectChatModel;
+    return 'DirectChatModel(id: ${_this.id}, chatType: ${_this.chatType}, title: ${_this.title}, avatarUrl: ${_this.avatarUrl}, lastMessage: ${_this.lastMessage}, unreadCount: ${_this.unreadCount}, otherUser: ${_this.otherUser}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
   }
 }
 
@@ -87,7 +107,8 @@ abstract mixin class $DirectChatModelCopyWith<$Res> {
       @JsonKey(name: 'last_message') LastMessageModel? lastMessage,
       @JsonKey(name: 'unread_count') int unreadCount,
       @JsonKey(name: 'other_user') ChatUserModel? otherUser,
-      @JsonKey(name: 'updated_at') DateTime updatedAt});
+      @JsonKey(name: 'created_at') DateTime? createdAt,
+      @JsonKey(name: 'updated_at') DateTime? updatedAt});
 
   $LastMessageModelCopyWith<$Res>? get lastMessage;
   $ChatUserModelCopyWith<$Res>? get otherUser;
@@ -113,9 +134,10 @@ class _$DirectChatModelCopyWithImpl<$Res>
     Object? lastMessage = freezed,
     Object? unreadCount = null,
     Object? otherUser = freezed,
-    Object? updatedAt = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(DirectChatModel(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -144,10 +166,14 @@ class _$DirectChatModelCopyWithImpl<$Res>
           ? _self.otherUser
           : otherUser // ignore: cast_nullable_to_non_nullable
               as ChatUserModel?,
-      updatedAt: null == updatedAt
+      createdAt: freezed == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
           ? _self.updatedAt
           : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as DateTime?,
     ));
   }
 
@@ -281,7 +307,8 @@ extension DirectChatModelPatterns on DirectChatModel {
             @JsonKey(name: 'last_message') LastMessageModel? lastMessage,
             @JsonKey(name: 'unread_count') int unreadCount,
             @JsonKey(name: 'other_user') ChatUserModel? otherUser,
-            @JsonKey(name: 'updated_at') DateTime updatedAt)?
+            @JsonKey(name: 'created_at') DateTime? createdAt,
+            @JsonKey(name: 'updated_at') DateTime? updatedAt)?
         $default, {
     required TResult orElse(),
   }) {
@@ -296,6 +323,7 @@ extension DirectChatModelPatterns on DirectChatModel {
             _that.lastMessage,
             _that.unreadCount,
             _that.otherUser,
+            _that.createdAt,
             _that.updatedAt);
       case _:
         return orElse();
@@ -325,7 +353,8 @@ extension DirectChatModelPatterns on DirectChatModel {
             @JsonKey(name: 'last_message') LastMessageModel? lastMessage,
             @JsonKey(name: 'unread_count') int unreadCount,
             @JsonKey(name: 'other_user') ChatUserModel? otherUser,
-            @JsonKey(name: 'updated_at') DateTime updatedAt)
+            @JsonKey(name: 'created_at') DateTime? createdAt,
+            @JsonKey(name: 'updated_at') DateTime? updatedAt)
         $default,
   ) {
     final _that = this;
@@ -339,6 +368,7 @@ extension DirectChatModelPatterns on DirectChatModel {
             _that.lastMessage,
             _that.unreadCount,
             _that.otherUser,
+            _that.createdAt,
             _that.updatedAt);
       case _:
         throw StateError('Unexpected subclass');
@@ -367,7 +397,8 @@ extension DirectChatModelPatterns on DirectChatModel {
             @JsonKey(name: 'last_message') LastMessageModel? lastMessage,
             @JsonKey(name: 'unread_count') int unreadCount,
             @JsonKey(name: 'other_user') ChatUserModel? otherUser,
-            @JsonKey(name: 'updated_at') DateTime updatedAt)?
+            @JsonKey(name: 'created_at') DateTime? createdAt,
+            @JsonKey(name: 'updated_at') DateTime? updatedAt)?
         $default,
   ) {
     final _that = this;
@@ -381,6 +412,7 @@ extension DirectChatModelPatterns on DirectChatModel {
             _that.lastMessage,
             _that.unreadCount,
             _that.otherUser,
+            _that.createdAt,
             _that.updatedAt);
       case _:
         return null;
@@ -399,7 +431,8 @@ class _DirectChatModel extends DirectChatModel {
       @JsonKey(name: 'last_message') this.lastMessage,
       @JsonKey(name: 'unread_count') this.unreadCount = 0,
       @JsonKey(name: 'other_user') this.otherUser,
-      @JsonKey(name: 'updated_at') required this.updatedAt})
+      @JsonKey(name: 'created_at') this.createdAt,
+      @JsonKey(name: 'updated_at') this.updatedAt})
       : super._();
   factory _DirectChatModel.fromJson(Map<String, dynamic> json) =>
       _$DirectChatModelFromJson(json);
@@ -425,8 +458,11 @@ class _DirectChatModel extends DirectChatModel {
   @JsonKey(name: 'other_user')
   final ChatUserModel? otherUser;
   @override
+  @JsonKey(name: 'created_at')
+  final DateTime? createdAt;
+  @override
   @JsonKey(name: 'updated_at')
-  final DateTime updatedAt;
+  final DateTime? updatedAt;
 
   /// Create a copy of DirectChatModel
   /// with the given fields replaced by the non-null parameter values.
@@ -460,18 +496,22 @@ class _DirectChatModel extends DirectChatModel {
                 other.unreadCount == unreadCount) &&
             (identical(other.otherUser, otherUser) ||
                 other.otherUser == otherUser) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
                 other.updatedAt == updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, chatType, title, avatarUrl,
-      lastMessage, unreadCount, otherUser, updatedAt);
+  int get hashCode {
+    return Object.hash(runtimeType, id, chatType, title, avatarUrl, lastMessage,
+        unreadCount, otherUser, createdAt, updatedAt);
+  }
 
   @override
   String toString() {
-    return 'DirectChatModel(id: $id, chatType: $chatType, title: $title, avatarUrl: $avatarUrl, lastMessage: $lastMessage, unreadCount: $unreadCount, otherUser: $otherUser, updatedAt: $updatedAt)';
+    return 'DirectChatModel(id: $id, chatType: $chatType, title: $title, avatarUrl: $avatarUrl, lastMessage: $lastMessage, unreadCount: $unreadCount, otherUser: $otherUser, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 }
 
@@ -491,7 +531,8 @@ abstract mixin class _$DirectChatModelCopyWith<$Res>
       @JsonKey(name: 'last_message') LastMessageModel? lastMessage,
       @JsonKey(name: 'unread_count') int unreadCount,
       @JsonKey(name: 'other_user') ChatUserModel? otherUser,
-      @JsonKey(name: 'updated_at') DateTime updatedAt});
+      @JsonKey(name: 'created_at') DateTime? createdAt,
+      @JsonKey(name: 'updated_at') DateTime? updatedAt});
 
   @override
   $LastMessageModelCopyWith<$Res>? get lastMessage;
@@ -519,7 +560,8 @@ class __$DirectChatModelCopyWithImpl<$Res>
     Object? lastMessage = freezed,
     Object? unreadCount = null,
     Object? otherUser = freezed,
-    Object? updatedAt = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(_DirectChatModel(
       id: null == id
@@ -550,10 +592,14 @@ class __$DirectChatModelCopyWithImpl<$Res>
           ? _self.otherUser
           : otherUser // ignore: cast_nullable_to_non_nullable
               as ChatUserModel?,
-      updatedAt: null == updatedAt
+      createdAt: freezed == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
           ? _self.updatedAt
           : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as DateTime?,
     ));
   }
 

@@ -11,4 +11,8 @@ abstract class WebSocketRepository {
   void sendTypingStop(String chatId);
   void sendMessageRead(String chatId, String messageId);
   void sendMessageAllRead(String chatId);
+
+  Future<void> sendP2PSignal(Map<String, dynamic> payload,);
+
+  Future<void> triggerReconnect();
 }

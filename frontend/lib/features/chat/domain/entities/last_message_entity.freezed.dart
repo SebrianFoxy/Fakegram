@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'last_message_entity.dart';
@@ -9,6 +9,7 @@ part of 'last_message_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -33,32 +34,46 @@ mixin _$LastMessageEntity {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as LastMessageEntity;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is LastMessageEntity &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.chatId, chatId) || other.chatId == chatId) &&
-            (identical(other.senderId, senderId) ||
-                other.senderId == senderId) &&
-            (identical(other.messageText, messageText) ||
-                other.messageText == messageText) &&
-            (identical(other.messageType, messageType) ||
-                other.messageType == messageType) &&
-            (identical(other.isEdited, isEdited) ||
-                other.isEdited == isEdited) &&
-            (identical(other.isDeleted, isDeleted) ||
-                other.isDeleted == isDeleted) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.chatId, _this.chatId) ||
+                other.chatId == _this.chatId) &&
+            (identical(other.senderId, _this.senderId) ||
+                other.senderId == _this.senderId) &&
+            (identical(other.messageText, _this.messageText) ||
+                other.messageText == _this.messageText) &&
+            (identical(other.messageType, _this.messageType) ||
+                other.messageType == _this.messageType) &&
+            (identical(other.isEdited, _this.isEdited) ||
+                other.isEdited == _this.isEdited) &&
+            (identical(other.isDeleted, _this.isDeleted) ||
+                other.isDeleted == _this.isDeleted) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, id, chatId, senderId,
-      messageText, messageType, isEdited, isDeleted, createdAt);
+  int get hashCode {
+    final _this = this as LastMessageEntity;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.chatId,
+        _this.senderId,
+        _this.messageText,
+        _this.messageType,
+        _this.isEdited,
+        _this.isDeleted,
+        _this.createdAt);
+  }
 
   @override
   String toString() {
-    return 'LastMessageEntity(id: $id, chatId: $chatId, senderId: $senderId, messageText: $messageText, messageType: $messageType, isEdited: $isEdited, isDeleted: $isDeleted, createdAt: $createdAt)';
+    final _this = this as LastMessageEntity;
+    return 'LastMessageEntity(id: ${_this.id}, chatId: ${_this.chatId}, senderId: ${_this.senderId}, messageText: ${_this.messageText}, messageType: ${_this.messageType}, isEdited: ${_this.isEdited}, isDeleted: ${_this.isDeleted}, createdAt: ${_this.createdAt})';
   }
 }
 
@@ -101,7 +116,7 @@ class _$LastMessageEntityCopyWithImpl<$Res>
     Object? isDeleted = null,
     Object? createdAt = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(LastMessageEntity(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -407,8 +422,10 @@ class _LastMessageEntity extends LastMessageEntity {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, id, chatId, senderId,
-      messageText, messageType, isEdited, isDeleted, createdAt);
+  int get hashCode {
+    return Object.hash(runtimeType, id, chatId, senderId, messageText,
+        messageType, isEdited, isDeleted, createdAt);
+  }
 
   @override
   String toString() {

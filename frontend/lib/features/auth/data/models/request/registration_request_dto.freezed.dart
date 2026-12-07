@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'registration_request_dto.dart';
@@ -9,6 +9,7 @@ part of 'registration_request_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -38,26 +39,33 @@ mixin _$RegistrationRequestDTO {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as RegistrationRequestDTO;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is RegistrationRequestDTO &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.surname, surname) || other.surname == surname) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
-            (identical(other.password, password) ||
-                other.password == password));
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.surname, _this.surname) ||
+                other.surname == _this.surname) &&
+            (identical(other.nickname, _this.nickname) ||
+                other.nickname == _this.nickname) &&
+            (identical(other.password, _this.password) ||
+                other.password == _this.password));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, email, name, surname, nickname, password);
+  int get hashCode {
+    final _this = this as RegistrationRequestDTO;
+    return Object.hash(runtimeType, _this.email, _this.name, _this.surname,
+        _this.nickname, _this.password);
+  }
 
   @override
   String toString() {
-    return 'RegistrationRequestDTO(email: $email, name: $name, surname: $surname, nickname: $nickname, password: $password)';
+    final _this = this as RegistrationRequestDTO;
+    return 'RegistrationRequestDTO(email: ${_this.email}, name: ${_this.name}, surname: ${_this.surname}, nickname: ${_this.nickname}, password: ${_this.password})';
   }
 }
 
@@ -94,7 +102,7 @@ class _$RegistrationRequestDTOCopyWithImpl<$Res>
     Object? nickname = null,
     Object? password = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(RegistrationRequestDTO(
       email: null == email
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
@@ -357,8 +365,9 @@ class _RegistrationRequestDTO implements RegistrationRequestDTO {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, email, name, surname, nickname, password);
+  int get hashCode {
+    return Object.hash(runtimeType, email, name, surname, nickname, password);
+  }
 
   @override
   String toString() {

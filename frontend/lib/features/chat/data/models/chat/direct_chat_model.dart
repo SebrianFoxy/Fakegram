@@ -16,7 +16,8 @@ abstract class DirectChatModel with _$DirectChatModel {
     @JsonKey(name: 'last_message') LastMessageModel? lastMessage,
     @JsonKey(name: 'unread_count') @Default(0) int unreadCount,
     @JsonKey(name: 'other_user') ChatUserModel? otherUser,
-    @JsonKey(name: 'updated_at') required DateTime updatedAt,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+    @JsonKey(name: 'updated_at') DateTime? updatedAt,
   }) = _DirectChatModel;
 
   const DirectChatModel._();

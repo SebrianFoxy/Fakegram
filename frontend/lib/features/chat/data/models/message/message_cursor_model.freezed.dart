@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_cursor_model.dart';
@@ -9,6 +9,7 @@ part of 'message_cursor_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -32,20 +33,27 @@ mixin _$MessageCursorsModel {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MessageCursorsModel;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MessageCursorsModel &&
-            (identical(other.older, older) || other.older == older) &&
-            (identical(other.newer, newer) || other.newer == newer));
+            (identical(other.older, _this.older) ||
+                other.older == _this.older) &&
+            (identical(other.newer, _this.newer) ||
+                other.newer == _this.newer));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, older, newer);
+  int get hashCode {
+    final _this = this as MessageCursorsModel;
+    return Object.hash(runtimeType, _this.older, _this.newer);
+  }
 
   @override
   String toString() {
-    return 'MessageCursorsModel(older: $older, newer: $newer)';
+    final _this = this as MessageCursorsModel;
+    return 'MessageCursorsModel(older: ${_this.older}, newer: ${_this.newer})';
   }
 }
 
@@ -76,7 +84,7 @@ class _$MessageCursorsModelCopyWithImpl<$Res>
     Object? older = freezed,
     Object? newer = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(MessageCursorsModel(
       older: freezed == older
           ? _self.older
           : older // ignore: cast_nullable_to_non_nullable
@@ -294,7 +302,9 @@ class _MessageCursorsModel implements MessageCursorsModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, older, newer);
+  int get hashCode {
+    return Object.hash(runtimeType, older, newer);
+  }
 
   @override
   String toString() {
